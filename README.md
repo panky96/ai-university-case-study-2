@@ -85,3 +85,6 @@ Synthetic, small, co-designed datasets; single non-repeated LLM runs; similarity
 
 ## Live feed (simulated ingestion)
 `Live Feed` page → submit a synthetic transaction (form or presets) → `agent/ingest.py` stores it as a PENDING `live_events` row → a background poller (every `live_feed.poll_interval_s`, default 3 s) screens it with deterministic rules and creates a ticket (alert `ALxxx`, status NEW) when the screening score ≥ `live_feed.alert_threshold`. The ticket then appears in the Alert Queue and can be investigated like any other alert. Event time uses a simulated clock (latest stored transaction + 1 min) so 90-day history lookups work. Live alerts have no ground truth and are excluded from evaluation. Tests: `tests/test_ingest.py`.
+
+## Tool health
+Control Center → Tool Health (`agent/health.py`, `ui/tool_health.py`): live read-only probes of all 9 tools through the real gateway (statuses OK / Degraded / Failed / Disabled by version / Simulated failure), connection checks, and historical reliability from `logs/tool_calls.jsonl` (N/A when no calls). Probes use a throw-away log so they don't skew those statistics. LLM connectivity is only tested on explicit request. Tests: `tests/test_health.py`.

@@ -19,3 +19,6 @@ Setup: `streamlit run app.py` (first run builds the synthetic DB; `.env` optiona
 4. The ticket shows in **Alert Queue** (source = Live, status New) and in the Overview "Pending investigations" KPI.
 5. Open it → **Run investigation** → recommendation, brief and the mandatory human review panel.
 Toggle **Pause poller** to show events staying PENDING. Screening is deterministic (no LLM) and only raises tickets; it never approves or declines.
+
+## 11. Tool health
+Control Center → **Tool Health** → *Run health check*: every tool is probed through the real gateway and each backing connection (SQLite, FAISS indexes, embedding model, LLM config, live-feed poller) is checked. Enable a switch in **Failure Simulation** (e.g. device tool failure) and re-run: that tool shows *Simulated failure* while the rest stay OK. Reset the switches to return to healthy.

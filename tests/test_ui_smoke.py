@@ -4,7 +4,7 @@ from streamlit.testing.v1 import AppTest
 
 from data.database import ROOT
 
-MODULES = ["overview", "alert_queue", "investigation", "fraud_intelligence", "evaluation", "control_center", "live_feed"]
+MODULES = ["overview", "alert_queue", "investigation", "fraud_intelligence", "evaluation", "control_center", "live_feed", "tool_health"]
 
 
 def test_app_shell_renders():

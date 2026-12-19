@@ -14,7 +14,7 @@ from ui import components as C
 
 def render():
     C.page_header("Control Center", "Switch agent versions, simulate failures, inspect structured logs and manage the synthetic demo data. Version rollback never deletes fraud memory.")
-    tabs = st.tabs(["Agent Versions", "Model Routing", "Failure Simulation", "Developer Console", "Data and System Settings"])
+    tabs = st.tabs(["Agent Versions", "Model Routing", "Failure Simulation", "Tool Health", "Developer Console", "Data and System Settings"])
     with tabs[0]:
         _versions()
     with tabs[1]:
@@ -22,8 +22,11 @@ def render():
     with tabs[2]:
         _failures()
     with tabs[3]:
-        _console()
+        from ui import tool_health
+        tool_health.render()
     with tabs[4]:
+        _console()
+    with tabs[5]:
         _data()
 
 

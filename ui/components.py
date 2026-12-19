@@ -18,6 +18,7 @@ STATUS = {   # label -> (css class, icon)
     "CONFIRMED_FRAUD": ("red", "🚩"), "CONFIRMED_LEGITIMATE": ("green", "✔️"), "UNRESOLVED": ("grey", "❔"),
     "HIGH": ("red", "▲"), "MEDIUM": ("amber", "◆"), "LOW": ("green", "▽"), "UNKNOWN": ("grey", "?"),
     "VERIFIED": ("purple", "🧠"), "CORRECTED": ("purple", "🧠"), "INVALIDATED": ("grey", "🚫"),
+    "OK": ("green", "✅"), "DEGRADED": ("amber", "🟡"), "DISABLED": ("grey", "⏸"), "SIMULATED_FAILURE": ("amber", "🧪"),
     "INDEXED": ("green", "✔"), "PENDING": ("amber", "⏳"), "FALLBACK": ("amber", "🛟"), "RULES_ONLY": ("grey", "⚙️"), "LLM": ("blue", "🤖"),
 }
 LABEL = {"AWAITING_REVIEW": "Awaiting human review", "IN_PROGRESS": "Investigation in progress", "NEW": "New", "RESOLVED": "Resolved",
