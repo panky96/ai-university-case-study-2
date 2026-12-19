@@ -1,0 +1,29 @@
+# Global settings (start values from the spec; final values are recorded after calibration).
+app_version: "0.1.0"
+seed: 42
+currency: USD
+analyst_reference: "analyst.demo (SIMULATED local identity, not production auth)"
+limits:
+  max_history_txns: 10
+  lookback_days: 90
+  max_lookback_days: 180
+  policy_top_k: 3
+  precedent_top_k: 2
+  memory_top_k: 3
+  tool_timeout_s: 3
+  tool_retries: 1
+  max_reasoning_iterations: 4
+  global_deadline_s: 55
+temperature: {reasoning: 0.0, brief: 0.2}
+retrieval:
+  policy_min_score: 0.74   # start 0.30; selected by F0.5 sweep (retrieval_eval.json)
+  precedent_min_score: 0.61  # start 0.30; weak gain, small-sample
+router:
+  policy_version: "router-v1"
+  high_amount_minor: 100000   # 1,000.00 in minor units
+  high_risk_initial: 70
+paths:
+  database: data/fraud.db
+  indexes: data/indexes
+  logs: logs
+  ground_truth: evaluation/ground_truth.json

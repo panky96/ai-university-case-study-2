@@ -1,0 +1,14 @@
+version: V1
+description: "Live tools + policy + static precedent, basic risk, basic recommendation policy, human review."
+features:
+  customer_cases: false
+  fraud_memory: false
+  hybrid_similarity: false
+  enhanced_conflict_detection: false
+recommendation:
+  confidence_threshold: 0.85   # start value
+  approve_max_risk: 15
+  decline_min_risk: 70
+  decline_min_indicators: 2
+similarity: {semantic_weight: 0.60, structured_weight: 0.40, threshold: 0.80}
+prompt_version: "brief-v1"

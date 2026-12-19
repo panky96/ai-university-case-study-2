@@ -1,0 +1,14 @@
+version: V2
+description: "V1 + scoped customer cases, verified fraud memory, hybrid similarity, enhanced conflict detection, revised eligibility."
+features:
+  customer_cases: true
+  fraud_memory: true
+  hybrid_similarity: true
+  enhanced_conflict_detection: true
+recommendation:
+  confidence_threshold: 0.85   # start value
+  approve_max_risk: 15
+  decline_min_risk: 65
+  decline_min_indicators: 2
+similarity: {semantic_weight: 0.60, structured_weight: 0.40, threshold: 0.80}
+prompt_version: "brief-v2"

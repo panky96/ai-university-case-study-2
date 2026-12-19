@@ -1,0 +1,1808 @@
+{
+  "run_at": "2026-12-19T04:47:16+00:00",
+  "seconds": 57.9,
+  "models": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "policy": {
+        "precision_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "precision_at_3": 0.333,
+        "n": 10
+      },
+      "case_notes": {
+        "precision_at_1": 0.6,
+        "precision_at_3": 0.533,
+        "n": 10
+      },
+      "mean_p1": 0.8
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "policy": {
+        "precision_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "precision_at_3": 0.333,
+        "n": 10
+      },
+      "case_notes": {
+        "precision_at_1": 0.7,
+        "precision_at_3": 0.7,
+        "n": 10
+      },
+      "mean_p1": 0.85
+    }
+  ],
+  "selected_model": "BAAI/bge-small-en-v1.5",
+  "selection_rule": "highest mean of policy P@1 and case-note P@1; tie -> case-note P@3",
+  "thresholds": {
+    "policy_min_score": 0.74,
+    "precedent_min_score": 0.61,
+    "note": "F0.5 sweep on the same 20 labelled queries; small-sample, may be optimistic"
+  },
+  "threshold_sweep": {
+    "policy": [
+      {
+        "threshold": 0.3,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.31,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.32,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.33,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.34,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.36,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.37,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.38,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.39,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.41,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.42,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.43,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.44,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.46,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.47,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.48,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.49,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.51,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.52,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.53,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.54,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.56,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.57,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.58,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.59,
+        "precision": 0.333,
+        "recall": 1.0,
+        "f05": 0.385,
+        "returned": 30
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.345,
+        "recall": 1.0,
+        "f05": 0.397,
+        "returned": 29
+      },
+      {
+        "threshold": 0.61,
+        "precision": 0.345,
+        "recall": 1.0,
+        "f05": 0.397,
+        "returned": 29
+      },
+      {
+        "threshold": 0.62,
+        "precision": 0.37,
+        "recall": 1.0,
+        "f05": 0.424,
+        "returned": 27
+      },
+      {
+        "threshold": 0.63,
+        "precision": 0.385,
+        "recall": 1.0,
+        "f05": 0.439,
+        "returned": 26
+      },
+      {
+        "threshold": 0.64,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f05": 0.455,
+        "returned": 25
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.417,
+        "recall": 1.0,
+        "f05": 0.472,
+        "returned": 24
+      },
+      {
+        "threshold": 0.66,
+        "precision": 0.417,
+        "recall": 1.0,
+        "f05": 0.472,
+        "returned": 24
+      },
+      {
+        "threshold": 0.67,
+        "precision": 0.435,
+        "recall": 1.0,
+        "f05": 0.49,
+        "returned": 23
+      },
+      {
+        "threshold": 0.68,
+        "precision": 0.476,
+        "recall": 1.0,
+        "f05": 0.532,
+        "returned": 21
+      },
+      {
+        "threshold": 0.69,
+        "precision": 0.588,
+        "recall": 1.0,
+        "f05": 0.641,
+        "returned": 17
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.625,
+        "recall": 1.0,
+        "f05": 0.676,
+        "returned": 16
+      },
+      {
+        "threshold": 0.71,
+        "precision": 0.714,
+        "recall": 1.0,
+        "f05": 0.758,
+        "returned": 14
+      },
+      {
+        "threshold": 0.72,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f05": 0.9,
+        "returned": 10
+      },
+      {
+        "threshold": 0.73,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f05": 0.9,
+        "returned": 10
+      },
+      {
+        "threshold": 0.74,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f05": 0.978,
+        "returned": 9
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f05": 0.952,
+        "returned": 8
+      },
+      {
+        "threshold": 0.76,
+        "precision": 1.0,
+        "recall": 0.7,
+        "f05": 0.921,
+        "returned": 7
+      },
+      {
+        "threshold": 0.77,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f05": 0.882,
+        "returned": 6
+      },
+      {
+        "threshold": 0.78,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f05": 0.833,
+        "returned": 5
+      },
+      {
+        "threshold": 0.79,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f05": 0.833,
+        "returned": 5
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f05": 0.769,
+        "returned": 4
+      },
+      {
+        "threshold": 0.81,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f05": 0.769,
+        "returned": 4
+      },
+      {
+        "threshold": 0.82,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f05": 0.556,
+        "returned": 2
+      },
+      {
+        "threshold": 0.83,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f05": 0.556,
+        "returned": 2
+      },
+      {
+        "threshold": 0.84,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f05": 0.357,
+        "returned": 1
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f05": 0.357,
+        "returned": 1
+      },
+      {
+        "threshold": 0.86,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f05": 0.357,
+        "returned": 1
+      },
+      {
+        "threshold": 0.87,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.88,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.89,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.91,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.92,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.93,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.94,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.95,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      }
+    ],
+    "precedent": [
+      {
+        "threshold": 0.3,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.31,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.32,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.33,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.34,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.36,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.37,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.38,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.39,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.41,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.42,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.43,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.44,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.46,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.47,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.48,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.49,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.51,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.52,
+        "precision": 0.7,
+        "recall": 0.7,
+        "f05": 0.7,
+        "returned": 30
+      },
+      {
+        "threshold": 0.53,
+        "precision": 0.69,
+        "recall": 0.667,
+        "f05": 0.685,
+        "returned": 29
+      },
+      {
+        "threshold": 0.54,
+        "precision": 0.714,
+        "recall": 0.667,
+        "f05": 0.704,
+        "returned": 28
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.704,
+        "recall": 0.633,
+        "f05": 0.688,
+        "returned": 27
+      },
+      {
+        "threshold": 0.56,
+        "precision": 0.704,
+        "recall": 0.633,
+        "f05": 0.688,
+        "returned": 27
+      },
+      {
+        "threshold": 0.57,
+        "precision": 0.704,
+        "recall": 0.633,
+        "f05": 0.688,
+        "returned": 27
+      },
+      {
+        "threshold": 0.58,
+        "precision": 0.704,
+        "recall": 0.633,
+        "f05": 0.688,
+        "returned": 27
+      },
+      {
+        "threshold": 0.59,
+        "precision": 0.704,
+        "recall": 0.633,
+        "f05": 0.688,
+        "returned": 27
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.704,
+        "recall": 0.633,
+        "f05": 0.688,
+        "returned": 27
+      },
+      {
+        "threshold": 0.61,
+        "precision": 0.731,
+        "recall": 0.633,
+        "f05": 0.709,
+        "returned": 26
+      },
+      {
+        "threshold": 0.62,
+        "precision": 0.731,
+        "recall": 0.633,
+        "f05": 0.709,
+        "returned": 26
+      },
+      {
+        "threshold": 0.63,
+        "precision": 0.739,
+        "recall": 0.567,
+        "f05": 0.697,
+        "returned": 23
+      },
+      {
+        "threshold": 0.64,
+        "precision": 0.727,
+        "recall": 0.533,
+        "f05": 0.678,
+        "returned": 22
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.722,
+        "recall": 0.433,
+        "f05": 0.637,
+        "returned": 18
+      },
+      {
+        "threshold": 0.66,
+        "precision": 0.733,
+        "recall": 0.367,
+        "f05": 0.611,
+        "returned": 15
+      },
+      {
+        "threshold": 0.67,
+        "precision": 0.714,
+        "recall": 0.333,
+        "f05": 0.581,
+        "returned": 14
+      },
+      {
+        "threshold": 0.68,
+        "precision": 0.667,
+        "recall": 0.267,
+        "f05": 0.513,
+        "returned": 12
+      },
+      {
+        "threshold": 0.69,
+        "precision": 0.6,
+        "recall": 0.2,
+        "f05": 0.429,
+        "returned": 10
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.6,
+        "recall": 0.2,
+        "f05": 0.429,
+        "returned": 10
+      },
+      {
+        "threshold": 0.71,
+        "precision": 0.6,
+        "recall": 0.2,
+        "f05": 0.429,
+        "returned": 10
+      },
+      {
+        "threshold": 0.72,
+        "precision": 0.6,
+        "recall": 0.2,
+        "f05": 0.429,
+        "returned": 10
+      },
+      {
+        "threshold": 0.73,
+        "precision": 0.714,
+        "recall": 0.167,
+        "f05": 0.431,
+        "returned": 7
+      },
+      {
+        "threshold": 0.74,
+        "precision": 0.75,
+        "recall": 0.1,
+        "f05": 0.326,
+        "returned": 4
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f05": 0.357,
+        "returned": 3
+      },
+      {
+        "threshold": 0.76,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.77,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.78,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.79,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.81,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.82,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.83,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.84,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.86,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.87,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.88,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.89,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.91,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.92,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.93,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.94,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      },
+      {
+        "threshold": 0.95,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f05": 0.0,
+        "returned": 0
+      }
+    ]
+  },
+  "details": {
+    "sentence-transformers/all-MiniLM-L6-v2": {
+      "policy_queries": [
+        {
+          "query": "What does the policy say about a transaction made from a device that is not trusted?",
+          "relevant": [
+            "FP-002"
+          ],
+          "results": [
+            [
+              "FP-002",
+              0.5574
+            ],
+            [
+              "FP-001",
+              0.4827
+            ],
+            [
+              "FP-005",
+              0.4263
+            ]
+          ]
+        },
+        {
+          "query": "Rules for multiple transactions occurring within a short time window",
+          "relevant": [
+            "FP-003"
+          ],
+          "results": [
+            [
+              "FP-003",
+              0.4779
+            ],
+            [
+              "FP-001",
+              0.2615
+            ],
+            [
+              "FP-005",
+              0.2462
+            ]
+          ]
+        },
+        {
+          "query": "How should merchants with a high chargeback rate or risk score be treated?",
+          "relevant": [
+            "FP-004"
+          ],
+          "results": [
+            [
+              "FP-004",
+              0.6104
+            ],
+            [
+              "FP-003",
+              0.3432
+            ],
+            [
+              "FP-001",
+              0.3384
+            ]
+          ]
+        },
+        {
+          "query": "When is a transaction amount considered unusually high compared with the customer average?",
+          "relevant": [
+            "FP-005"
+          ],
+          "results": [
+            [
+              "FP-005",
+              0.523
+            ],
+            [
+              "FP-003",
+              0.3914
+            ],
+            [
+              "FP-001",
+              0.3452
+            ]
+          ]
+        },
+        {
+          "query": "What is required when authentication has failed repeatedly before a transaction?",
+          "relevant": [
+            "FP-006"
+          ],
+          "results": [
+            [
+              "FP-006",
+              0.6206
+            ],
+            [
+              "FP-001",
+              0.4061
+            ],
+            [
+              "FP-003",
+              0.3912
+            ]
+          ]
+        },
+        {
+          "query": "How must an investigation proceed when device information is missing or a tool failed?",
+          "relevant": [
+            "FP-007"
+          ],
+          "results": [
+            [
+              "FP-007",
+              0.5739
+            ],
+            [
+              "FP-002",
+              0.4593
+            ],
+            [
+              "FP-008",
+              0.362
+            ]
+          ]
+        },
+        {
+          "query": "What should happen when risk indicators contradict legitimacy indicators?",
+          "relevant": [
+            "FP-008"
+          ],
+          "results": [
+            [
+              "FP-008",
+              0.5511
+            ],
+            [
+              "FP-004",
+              0.3453
+            ],
+            [
+              "FP-002",
+              0.3375
+            ]
+          ]
+        },
+        {
+          "query": "Can an investigation be finalized without a recorded analyst decision?",
+          "relevant": [
+            "FP-009"
+          ],
+          "results": [
+            [
+              "FP-009",
+              0.4626
+            ],
+            [
+              "FP-007",
+              0.4414
+            ],
+            [
+              "FP-010",
+              0.3104
+            ]
+          ]
+        },
+        {
+          "query": "Which customer fields may be exposed or retrieved during an investigation?",
+          "relevant": [
+            "FP-010"
+          ],
+          "results": [
+            [
+              "FP-010",
+              0.5531
+            ],
+            [
+              "FP-007",
+              0.4208
+            ],
+            [
+              "FP-008",
+              0.322
+            ]
+          ]
+        },
+        {
+          "query": "Under which conditions may a transaction be approved as consistent with normal behavior?",
+          "relevant": [
+            "FP-001"
+          ],
+          "results": [
+            [
+              "FP-001",
+              0.6807
+            ],
+            [
+              "FP-009",
+              0.4841
+            ],
+            [
+              "FP-003",
+              0.457
+            ]
+          ]
+        }
+      ],
+      "case_queries": [
+        {
+          "query": "bunch of failed logins then a big buy from some unknown phone",
+          "relevant": "account_takeover",
+          "results": [
+            [
+              "CASE-002",
+              "account_takeover",
+              0.5959
+            ],
+            [
+              "CASE-024",
+              "legit_new_device",
+              0.5851
+            ],
+            [
+              "CASE-013",
+              "velocity_abuse",
+              0.5622
+            ]
+          ]
+        },
+        {
+          "query": "tiny charges one after another then a bigger one, first ones got declined",
+          "relevant": "card_testing",
+          "results": [
+            [
+              "CASE-006",
+              "card_testing",
+              0.5623
+            ],
+            [
+              "CASE-005",
+              "card_testing",
+              0.5251
+            ],
+            [
+              "CASE-008",
+              "card_testing",
+              0.5114
+            ]
+          ]
+        },
+        {
+          "query": "huge purchase way above normal on a sketchy site",
+          "relevant": "stolen_card",
+          "results": [
+            [
+              "CASE-016",
+              "legit_high_value",
+              0.4857
+            ],
+            [
+              "CASE-012",
+              "stolen_card",
+              0.4855
+            ],
+            [
+              "CASE-018",
+              "legit_high_value",
+              0.4802
+            ]
+          ]
+        },
+        {
+          "query": "lots of payments in under an hour and the code kept failing",
+          "relevant": "velocity_abuse",
+          "results": [
+            [
+              "CASE-014",
+              "velocity_abuse",
+              0.522
+            ],
+            [
+              "CASE-015",
+              "velocity_abuse",
+              0.4473
+            ],
+            [
+              "CASE-029",
+              "legit_burst_recurring",
+              0.4383
+            ]
+          ]
+        },
+        {
+          "query": "pricey item but this customer buys big stuff regularly, looked fine",
+          "relevant": "legit_high_value",
+          "results": [
+            [
+              "CASE-004",
+              "account_takeover",
+              0.468
+            ],
+            [
+              "CASE-012",
+              "stolen_card",
+              0.4546
+            ],
+            [
+              "CASE-011",
+              "stolen_card",
+              0.4468
+            ]
+          ]
+        },
+        {
+          "query": "two flight bookings same day, customer was travelling",
+          "relevant": "legit_travel",
+          "results": [
+            [
+              "CASE-021",
+              "legit_travel",
+              0.5423
+            ],
+            [
+              "CASE-020",
+              "legit_travel",
+              0.5149
+            ],
+            [
+              "CASE-022",
+              "legit_travel",
+              0.4578
+            ]
+          ]
+        },
+        {
+          "query": "got a new phone so new device login but passed strong auth",
+          "relevant": "legit_new_device",
+          "results": [
+            [
+              "CASE-024",
+              "legit_new_device",
+              0.6494
+            ],
+            [
+              "CASE-023",
+              "legit_travel",
+              0.5607
+            ],
+            [
+              "CASE-025",
+              "legit_new_device",
+              0.4568
+            ]
+          ]
+        },
+        {
+          "query": "monthly bills all landed together, the usual stuff",
+          "relevant": "legit_burst_recurring",
+          "results": [
+            [
+              "CASE-029",
+              "legit_burst_recurring",
+              0.3066
+            ],
+            [
+              "CASE-014",
+              "velocity_abuse",
+              0.2693
+            ],
+            [
+              "CASE-030",
+              "legit_burst_recurring",
+              0.2575
+            ]
+          ]
+        },
+        {
+          "query": "somebody took over the account and spent a lot fast",
+          "relevant": "account_takeover",
+          "results": [
+            [
+              "CASE-014",
+              "velocity_abuse",
+              0.4988
+            ],
+            [
+              "CASE-002",
+              "account_takeover",
+              0.4614
+            ],
+            [
+              "CASE-015",
+              "velocity_abuse",
+              0.4515
+            ]
+          ]
+        },
+        {
+          "query": "testing the card with small amounts before cashing out",
+          "relevant": "card_testing",
+          "results": [
+            [
+              "CASE-018",
+              "legit_high_value",
+              0.3922
+            ],
+            [
+              "CASE-016",
+              "legit_high_value",
+              0.3669
+            ],
+            [
+              "CASE-005",
+              "card_testing",
+              0.331
+            ]
+          ]
+        }
+      ]
+    },
+    "BAAI/bge-small-en-v1.5": {
+      "policy_queries": [
+        {
+          "query": "What does the policy say about a transaction made from a device that is not trusted?",
+          "relevant": [
+            "FP-002"
+          ],
+          "results": [
+            [
+              "FP-002",
+              0.7619
+            ],
+            [
+              "FP-001",
+              0.7063
+            ],
+            [
+              "FP-005",
+              0.6846
+            ]
+          ]
+        },
+        {
+          "query": "Rules for multiple transactions occurring within a short time window",
+          "relevant": [
+            "FP-003"
+          ],
+          "results": [
+            [
+              "FP-003",
+              0.775
+            ],
+            [
+              "FP-001",
+              0.681
+            ],
+            [
+              "FP-005",
+              0.6784
+            ]
+          ]
+        },
+        {
+          "query": "How should merchants with a high chargeback rate or risk score be treated?",
+          "relevant": [
+            "FP-004"
+          ],
+          "results": [
+            [
+              "FP-004",
+              0.819
+            ],
+            [
+              "FP-003",
+              0.67
+            ],
+            [
+              "FP-005",
+              0.661
+            ]
+          ]
+        },
+        {
+          "query": "When is a transaction amount considered unusually high compared with the customer average?",
+          "relevant": [
+            "FP-005"
+          ],
+          "results": [
+            [
+              "FP-005",
+              0.8306
+            ],
+            [
+              "FP-003",
+              0.7136
+            ],
+            [
+              "FP-001",
+              0.7034
+            ]
+          ]
+        },
+        {
+          "query": "What is required when authentication has failed repeatedly before a transaction?",
+          "relevant": [
+            "FP-006"
+          ],
+          "results": [
+            [
+              "FP-006",
+              0.8173
+            ],
+            [
+              "FP-001",
+              0.699
+            ],
+            [
+              "FP-003",
+              0.6868
+            ]
+          ]
+        },
+        {
+          "query": "How must an investigation proceed when device information is missing or a tool failed?",
+          "relevant": [
+            "FP-007"
+          ],
+          "results": [
+            [
+              "FP-007",
+              0.7509
+            ],
+            [
+              "FP-002",
+              0.7183
+            ],
+            [
+              "FP-006",
+              0.636
+            ]
+          ]
+        },
+        {
+          "query": "What should happen when risk indicators contradict legitimacy indicators?",
+          "relevant": [
+            "FP-008"
+          ],
+          "results": [
+            [
+              "FP-008",
+              0.7967
+            ],
+            [
+              "FP-006",
+              0.6484
+            ],
+            [
+              "FP-004",
+              0.6248
+            ]
+          ]
+        },
+        {
+          "query": "Can an investigation be finalized without a recorded analyst decision?",
+          "relevant": [
+            "FP-009"
+          ],
+          "results": [
+            [
+              "FP-009",
+              0.7459
+            ],
+            [
+              "FP-007",
+              0.6874
+            ],
+            [
+              "FP-010",
+              0.6
+            ]
+          ]
+        },
+        {
+          "query": "Which customer fields may be exposed or retrieved during an investigation?",
+          "relevant": [
+            "FP-010"
+          ],
+          "results": [
+            [
+              "FP-010",
+              0.7186
+            ],
+            [
+              "FP-002",
+              0.6117
+            ],
+            [
+              "FP-005",
+              0.6111
+            ]
+          ]
+        },
+        {
+          "query": "Under which conditions may a transaction be approved as consistent with normal behavior?",
+          "relevant": [
+            "FP-001"
+          ],
+          "results": [
+            [
+              "FP-001",
+              0.8616
+            ],
+            [
+              "FP-005",
+              0.7363
+            ],
+            [
+              "FP-003",
+              0.7109
+            ]
+          ]
+        }
+      ],
+      "case_queries": [
+        {
+          "query": "bunch of failed logins then a big buy from some unknown phone",
+          "relevant": "account_takeover",
+          "results": [
+            [
+              "CASE-015",
+              "velocity_abuse",
+              0.735
+            ],
+            [
+              "CASE-008",
+              "card_testing",
+              0.7288
+            ],
+            [
+              "CASE-013",
+              "velocity_abuse",
+              0.7202
+            ]
+          ]
+        },
+        {
+          "query": "tiny charges one after another then a bigger one, first ones got declined",
+          "relevant": "card_testing",
+          "results": [
+            [
+              "CASE-008",
+              "card_testing",
+              0.6891
+            ],
+            [
+              "CASE-006",
+              "card_testing",
+              0.678
+            ],
+            [
+              "CASE-005",
+              "card_testing",
+              0.6769
+            ]
+          ]
+        },
+        {
+          "query": "huge purchase way above normal on a sketchy site",
+          "relevant": "stolen_card",
+          "results": [
+            [
+              "CASE-009",
+              "stolen_card",
+              0.7518
+            ],
+            [
+              "CASE-011",
+              "stolen_card",
+              0.7345
+            ],
+            [
+              "CASE-012",
+              "stolen_card",
+              0.7262
+            ]
+          ]
+        },
+        {
+          "query": "lots of payments in under an hour and the code kept failing",
+          "relevant": "velocity_abuse",
+          "results": [
+            [
+              "CASE-014",
+              "velocity_abuse",
+              0.7347
+            ],
+            [
+              "CASE-015",
+              "velocity_abuse",
+              0.6533
+            ],
+            [
+              "CASE-013",
+              "velocity_abuse",
+              0.6413
+            ]
+          ]
+        },
+        {
+          "query": "pricey item but this customer buys big stuff regularly, looked fine",
+          "relevant": "legit_high_value",
+          "results": [
+            [
+              "CASE-004",
+              "account_takeover",
+              0.6591
+            ],
+            [
+              "CASE-017",
+              "legit_high_value",
+              0.6287
+            ],
+            [
+              "CASE-016",
+              "legit_high_value",
+              0.625
+            ]
+          ]
+        },
+        {
+          "query": "two flight bookings same day, customer was travelling",
+          "relevant": "legit_travel",
+          "results": [
+            [
+              "CASE-021",
+              "legit_travel",
+              0.6857
+            ],
+            [
+              "CASE-020",
+              "legit_travel",
+              0.6617
+            ],
+            [
+              "CASE-022",
+              "legit_travel",
+              0.6403
+            ]
+          ]
+        },
+        {
+          "query": "got a new phone so new device login but passed strong auth",
+          "relevant": "legit_new_device",
+          "results": [
+            [
+              "CASE-024",
+              "legit_new_device",
+              0.7566
+            ],
+            [
+              "CASE-025",
+              "legit_new_device",
+              0.7538
+            ],
+            [
+              "CASE-023",
+              "legit_travel",
+              0.7441
+            ]
+          ]
+        },
+        {
+          "query": "monthly bills all landed together, the usual stuff",
+          "relevant": "legit_burst_recurring",
+          "results": [
+            [
+              "CASE-029",
+              "legit_burst_recurring",
+              0.546
+            ],
+            [
+              "CASE-004",
+              "account_takeover",
+              0.5313
+            ],
+            [
+              "CASE-030",
+              "legit_burst_recurring",
+              0.5247
+            ]
+          ]
+        },
+        {
+          "query": "somebody took over the account and spent a lot fast",
+          "relevant": "account_takeover",
+          "results": [
+            [
+              "CASE-004",
+              "account_takeover",
+              0.6523
+            ],
+            [
+              "CASE-014",
+              "velocity_abuse",
+              0.6232
+            ],
+            [
+              "CASE-015",
+              "velocity_abuse",
+              0.602
+            ]
+          ]
+        },
+        {
+          "query": "testing the card with small amounts before cashing out",
+          "relevant": "card_testing",
+          "results": [
+            [
+              "CASE-027",
+              "legit_new_device",
+              0.6468
+            ],
+            [
+              "CASE-008",
+              "card_testing",
+              0.6453
+            ],
+            [
+              "CASE-005",
+              "card_testing",
+              0.6355
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": "20 hand-written queries; labels are single-category; results are not generalisable."
+}

@@ -1,0 +1,518 @@
+[
+  {
+    "case_id": "CASE-001",
+    "fraud_category": "account_takeover",
+    "indicators": [
+      "high-risk merchant",
+      "amount well above usual",
+      "multiple authentication failures"
+    ],
+    "text": "Review of the alert identified high-risk merchant, amount well above usual, multiple authentication failures; the case was closed as confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-002",
+      "FP-006",
+      "FP-004"
+    ],
+    "source": "static",
+    "resolved_at": "2025-06-11T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-002",
+    "fraud_category": "account_takeover",
+    "indicators": [
+      "multiple authentication failures",
+      "high-risk merchant",
+      "unfamiliar device with low reputation",
+      "amount well above usual"
+    ],
+    "text": "multiple authentication failures, high-risk merchant, unfamiliar device with low reputation, amount well above usual; confirmed confirmed fraud after review.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-002",
+      "FP-006",
+      "FP-004"
+    ],
+    "source": "static",
+    "resolved_at": "2026-02-08T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-003",
+    "fraud_category": "account_takeover",
+    "indicators": [
+      "amount well above usual",
+      "unfamiliar device with low reputation",
+      "multiple authentication failures"
+    ],
+    "text": "Review of the alert identified amount well above usual, unfamiliar device with low reputation, multiple authentication failures; the case was closed as confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-002",
+      "FP-006",
+      "FP-004"
+    ],
+    "source": "static",
+    "resolved_at": "2025-07-11T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-004",
+    "fraud_category": "account_takeover",
+    "indicators": [
+      "high-risk merchant",
+      "amount well above usual"
+    ],
+    "text": "high-risk merchant, amount well above usual - looked suspicious, closed confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-002",
+      "FP-006",
+      "FP-004"
+    ],
+    "source": "static",
+    "resolved_at": "2026-01-21T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-005",
+    "fraud_category": "card_testing",
+    "indicators": [
+      "attempts declined by issuer then larger attempt",
+      "unfamiliar device",
+      "rapid small-value attempts"
+    ],
+    "text": "Analyst notes: attempts declined by issuer then larger attempt, unfamiliar device, rapid small-value attempts. Final verified outcome: confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-003",
+      "FP-002"
+    ],
+    "source": "static",
+    "resolved_at": "2025-05-28T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-006",
+    "fraud_category": "card_testing",
+    "indicators": [
+      "attempts declined by issuer then larger attempt",
+      "unfamiliar device",
+      "rapid small-value attempts"
+    ],
+    "text": "attempts declined by issuer then larger attempt, unfamiliar device, rapid small-value attempts; confirmed confirmed fraud after review.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-003",
+      "FP-002"
+    ],
+    "source": "static",
+    "resolved_at": "2025-12-27T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-007",
+    "fraud_category": "card_testing",
+    "indicators": [
+      "unfamiliar device",
+      "attempts declined by issuer then larger attempt"
+    ],
+    "text": "Investigation found unfamiliar device, attempts declined by issuer then larger attempt. Outcome verified as confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-003",
+      "FP-002"
+    ],
+    "source": "static",
+    "resolved_at": "2025-07-27T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-008",
+    "fraud_category": "card_testing",
+    "indicators": [
+      "unfamiliar device",
+      "attempts declined by issuer then larger attempt",
+      "rapid small-value attempts"
+    ],
+    "text": "quick note: unfamiliar device, attempts declined by issuer then larger attempt, rapid small-value attempts. ended up confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-003",
+      "FP-002"
+    ],
+    "source": "static",
+    "resolved_at": "2025-07-20T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-009",
+    "fraud_category": "stolen_card",
+    "indicators": [
+      "high-risk merchant",
+      "unfamiliar device",
+      "amount far above customer average",
+      "ecommerce channel"
+    ],
+    "text": "Investigation found high-risk merchant, unfamiliar device, amount far above customer average, ecommerce channel. Outcome verified as confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-005",
+      "FP-002",
+      "FP-004"
+    ],
+    "source": "static",
+    "resolved_at": "2026-01-08T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-010",
+    "fraud_category": "stolen_card",
+    "indicators": [
+      "amount far above customer average",
+      "unfamiliar device"
+    ],
+    "text": "amount far above customer average, unfamiliar device - looked suspicious, closed confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-005",
+      "FP-002",
+      "FP-004"
+    ],
+    "source": "static",
+    "resolved_at": "2025-08-17T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-011",
+    "fraud_category": "stolen_card",
+    "indicators": [
+      "amount far above customer average",
+      "high-risk merchant"
+    ],
+    "text": "Analyst notes: amount far above customer average, high-risk merchant. Final verified outcome: confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-005",
+      "FP-002",
+      "FP-004"
+    ],
+    "source": "static",
+    "resolved_at": "2025-05-12T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-012",
+    "fraud_category": "stolen_card",
+    "indicators": [
+      "amount far above customer average",
+      "unfamiliar device",
+      "high-risk merchant",
+      "ecommerce channel"
+    ],
+    "text": "amount far above customer average, unfamiliar device, high-risk merchant, ecommerce channel; confirmed confirmed fraud after review.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-005",
+      "FP-002",
+      "FP-004"
+    ],
+    "source": "static",
+    "resolved_at": "2026-01-28T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-013",
+    "fraud_category": "velocity_abuse",
+    "indicators": [
+      "authentication failures",
+      "burst of transactions within an hour",
+      "unfamiliar device"
+    ],
+    "text": "Investigation found authentication failures, burst of transactions within an hour, unfamiliar device. Outcome verified as confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-003",
+      "FP-006",
+      "FP-002"
+    ],
+    "source": "static",
+    "resolved_at": "2025-03-24T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-014",
+    "fraud_category": "velocity_abuse",
+    "indicators": [
+      "burst of transactions within an hour",
+      "authentication failures"
+    ],
+    "text": "burst of transactions within an hour, authentication failures; confirmed confirmed fraud after review.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-003",
+      "FP-006",
+      "FP-002"
+    ],
+    "source": "static",
+    "resolved_at": "2025-08-19T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-015",
+    "fraud_category": "velocity_abuse",
+    "indicators": [
+      "unfamiliar device",
+      "burst of transactions within an hour",
+      "authentication failures"
+    ],
+    "text": "Analyst notes: unfamiliar device, burst of transactions within an hour, authentication failures. Final verified outcome: confirmed fraud.",
+    "verified_outcome": "CONFIRMED_FRAUD",
+    "policy_refs": [
+      "FP-003",
+      "FP-006",
+      "FP-002"
+    ],
+    "source": "static",
+    "resolved_at": "2025-04-11T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-016",
+    "fraud_category": "legit_high_value",
+    "indicators": [
+      "amount above usual but consistent with prior large purchase",
+      "successful authentication",
+      "trusted device",
+      "low-risk merchant"
+    ],
+    "text": "Investigation found amount above usual but consistent with prior large purchase, successful authentication, trusted device, low-risk merchant. Outcome verified as confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-005",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-10-07T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-017",
+    "fraud_category": "legit_high_value",
+    "indicators": [
+      "successful authentication",
+      "trusted device",
+      "amount above usual but consistent with prior large purchase"
+    ],
+    "text": "successful authentication, trusted device, amount above usual but consistent with prior large purchase - looked odd at first, closed confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-005",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-12-12T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-018",
+    "fraud_category": "legit_high_value",
+    "indicators": [
+      "low-risk merchant",
+      "amount above usual but consistent with prior large purchase",
+      "successful authentication",
+      "trusted device"
+    ],
+    "text": "Investigation found low-risk merchant, amount above usual but consistent with prior large purchase, successful authentication, trusted device. Outcome verified as confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-005",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-05-28T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-019",
+    "fraud_category": "legit_high_value",
+    "indicators": [
+      "low-risk merchant",
+      "trusted device",
+      "successful authentication"
+    ],
+    "text": "low-risk merchant, trusted device, successful authentication - looked odd at first, closed confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-005",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-08-18T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-020",
+    "fraud_category": "legit_travel",
+    "indicators": [
+      "successful authentication",
+      "two transactions same day at travel merchant",
+      "trusted device"
+    ],
+    "text": "Investigation found successful authentication, two transactions same day at travel merchant, trusted device. Outcome verified as confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-003",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-12-05T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-021",
+    "fraud_category": "legit_travel",
+    "indicators": [
+      "successful authentication",
+      "two transactions same day at travel merchant"
+    ],
+    "text": "quick note: successful authentication, two transactions same day at travel merchant. ended up confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-003",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-07-12T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-022",
+    "fraud_category": "legit_travel",
+    "indicators": [
+      "trusted device",
+      "successful authentication",
+      "two transactions same day at travel merchant"
+    ],
+    "text": "Review of the alert identified trusted device, successful authentication, two transactions same day at travel merchant; the case was closed as confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-003",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-11-05T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-023",
+    "fraud_category": "legit_travel",
+    "indicators": [
+      "trusted device",
+      "successful authentication"
+    ],
+    "text": "trusted device, successful authentication - looked odd at first, closed confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-003",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-10-01T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-024",
+    "fraud_category": "legit_new_device",
+    "indicators": [
+      "low-risk merchant",
+      "normal amount",
+      "strong authentication succeeded",
+      "new device after phone upgrade"
+    ],
+    "text": "Investigation found low-risk merchant, normal amount, strong authentication succeeded, new device after phone upgrade. Outcome verified as confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-002",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-08-05T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-025",
+    "fraud_category": "legit_new_device",
+    "indicators": [
+      "new device after phone upgrade",
+      "low-risk merchant"
+    ],
+    "text": "quick note: new device after phone upgrade, low-risk merchant. ended up confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-002",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-11-07T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-026",
+    "fraud_category": "legit_new_device",
+    "indicators": [
+      "normal amount",
+      "strong authentication succeeded"
+    ],
+    "text": "Review of the alert identified normal amount, strong authentication succeeded; the case was closed as confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-002",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-12-24T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-027",
+    "fraud_category": "legit_new_device",
+    "indicators": [
+      "low-risk merchant",
+      "new device after phone upgrade",
+      "normal amount"
+    ],
+    "text": "quick note: low-risk merchant, new device after phone upgrade, normal amount. ended up confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-002",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-05-27T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-028",
+    "fraud_category": "legit_burst_recurring",
+    "indicators": [
+      "known low-risk merchants",
+      "trusted device"
+    ],
+    "text": "Investigation found known low-risk merchants, trusted device. Outcome verified as confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-003",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-08-04T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-029",
+    "fraud_category": "legit_burst_recurring",
+    "indicators": [
+      "trusted device",
+      "several scheduled payments close together"
+    ],
+    "text": "quick note: trusted device, several scheduled payments close together. ended up confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-003",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2026-01-15T00:00:00+00:00"
+  },
+  {
+    "case_id": "CASE-030",
+    "fraud_category": "legit_burst_recurring",
+    "indicators": [
+      "known low-risk merchants",
+      "trusted device",
+      "several scheduled payments close together"
+    ],
+    "text": "Analyst notes: known low-risk merchants, trusted device, several scheduled payments close together. Final verified outcome: confirmed legitimate.",
+    "verified_outcome": "CONFIRMED_LEGITIMATE",
+    "policy_refs": [
+      "FP-003",
+      "FP-001"
+    ],
+    "source": "static",
+    "resolved_at": "2025-04-02T00:00:00+00:00"
+  }
+]

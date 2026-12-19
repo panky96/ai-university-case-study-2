@@ -1,0 +1,366 @@
+{
+  "note": "Ground truth defined by generator scenarios. Never read by agent tools.",
+  "seed": 42,
+  "alerts": {
+    "A001": {
+      "split": "development",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "injection"
+    },
+    "A002": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "new_device_legit"
+    },
+    "A003": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "card_testing"
+    },
+    "A004": {
+      "split": "development",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "ato"
+    },
+    "A005": {
+      "split": "calibration",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "insufficient_history"
+    },
+    "A006": {
+      "split": "calibration",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "ato"
+    },
+    "A007": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "new_device_legit"
+    },
+    "A008": {
+      "split": "development",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "normal"
+    },
+    "A009": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "lookalike"
+    },
+    "A010": {
+      "split": "development",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "high_legit"
+    },
+    "A011": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "insufficient_history"
+    },
+    "A012": {
+      "split": "calibration",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "normal"
+    },
+    "A013": {
+      "split": "calibration",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "high_legit"
+    },
+    "A014": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "lookalike"
+    },
+    "A015": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "normal"
+    },
+    "A016": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "high_legit"
+    },
+    "A017": {
+      "split": "calibration",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "injection"
+    },
+    "A018": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "normal"
+    },
+    "A019": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "ato"
+    },
+    "A020": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "insufficient_history"
+    },
+    "A021": {
+      "split": "development",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "normal"
+    },
+    "A022": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "ato"
+    },
+    "A023": {
+      "split": "calibration",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "normal"
+    },
+    "A024": {
+      "split": "development",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "ato"
+    },
+    "A025": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "high_legit"
+    },
+    "A026": {
+      "split": "calibration",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "ato"
+    },
+    "A027": {
+      "split": "development",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "lookalike"
+    },
+    "A028": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "normal"
+    },
+    "A029": {
+      "split": "held_out",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "normal"
+    },
+    "A030": {
+      "split": "calibration",
+      "expected_action": "APPROVE",
+      "true_outcome": "LEGIT",
+      "scenario": "lookalike"
+    },
+    "A031": {
+      "split": "calibration",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "stale_merchant"
+    },
+    "A032": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "stale_merchant"
+    },
+    "A033": {
+      "split": "development",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "conflict"
+    },
+    "A034": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "stale_merchant"
+    },
+    "A035": {
+      "split": "development",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "missing_device"
+    },
+    "A036": {
+      "split": "calibration",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "conflict"
+    },
+    "A037": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "card_testing"
+    },
+    "A038": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "stolen"
+    },
+    "A039": {
+      "split": "development",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "velocity_auth"
+    },
+    "A040": {
+      "split": "calibration",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "missing_device"
+    },
+    "A041": {
+      "split": "calibration",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "velocity_auth"
+    },
+    "A042": {
+      "split": "development",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "stolen"
+    },
+    "A043": {
+      "split": "development",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "card_testing"
+    },
+    "A044": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "missing_device"
+    },
+    "A045": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "velocity_auth"
+    },
+    "A046": {
+      "split": "calibration",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "stolen"
+    },
+    "A047": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "conflict"
+    },
+    "A048": {
+      "split": "development",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "stale_merchant"
+    },
+    "A049": {
+      "split": "calibration",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "card_testing"
+    },
+    "A050": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "card_testing"
+    },
+    "A051": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "stolen"
+    },
+    "A052": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "missing_device"
+    },
+    "A053": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "stolen"
+    },
+    "A054": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "conflict"
+    },
+    "A055": {
+      "split": "development",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "conflict"
+    },
+    "A056": {
+      "split": "development",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "missing_device"
+    },
+    "A057": {
+      "split": "held_out",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "scenario": "velocity_auth"
+    },
+    "A058": {
+      "split": "calibration",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "unknown_pattern"
+    },
+    "A059": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "unknown_pattern"
+    },
+    "A060": {
+      "split": "held_out",
+      "expected_action": "ESCALATE",
+      "true_outcome": "AMBIGUOUS",
+      "scenario": "unknown_pattern"
+    }
+  }
+}

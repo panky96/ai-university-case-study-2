@@ -1,0 +1,204 @@
+[
+  {
+    "policy_id": "FP-001",
+    "title": "Normal transaction behavior",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "A transaction consistent with the customer's established pattern may be recommended for APPROVE.",
+    "conditions": [
+      "Amount within 3x the customer's typical transaction amount",
+      "Device is trusted and previously seen",
+      "Authentication succeeded with no failures",
+      "Merchant risk score below 50"
+    ],
+    "exceptions": [
+      "A single elevated factor with strong contrary evidence does not by itself block approval",
+      "Does not apply if mandatory evidence is missing (see FP-007)"
+    ],
+    "required_evidence": [
+      "Transaction history",
+      "Device fingerprint",
+      "Merchant risk",
+      "Authentication result"
+    ],
+    "recommendation_constraints": "APPROVE permitted only when all conditions hold and no escalation condition is active."
+  },
+  {
+    "policy_id": "FP-002",
+    "title": "Unfamiliar device",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "A transaction from a device that is not trusted or first seen recently is a risk indicator, never sufficient alone for DECLINE.",
+    "conditions": [
+      "Device not trusted or first seen within 7 days",
+      "Device reputation below 40 raises severity"
+    ],
+    "exceptions": [
+      "Customer's documented device change with successful strong authentication lowers severity",
+      "Missing device information is a missing-evidence case (FP-007)"
+    ],
+    "required_evidence": [
+      "Device fingerprint",
+      "Authentication result"
+    ],
+    "recommendation_constraints": "Unfamiliar device alone must not produce DECLINE; combine with at least one other independent indicator."
+  },
+  {
+    "policy_id": "FP-003",
+    "title": "Transaction velocity",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "An abnormal burst of transactions in a short window is a risk indicator and a common pattern in card testing.",
+    "conditions": [
+      "3 or more transactions within 1 hour, or 5 or more within 24 hours, above the customer's baseline",
+      "Repeated small-value attempts followed by a larger one indicate card testing"
+    ],
+    "exceptions": [
+      "Known recurring payments and scheduled bill runs are exempt",
+      "Insufficient history means velocity cannot be assessed (FP-007)"
+    ],
+    "required_evidence": [
+      "Transaction history within lookback window"
+    ],
+    "recommendation_constraints": "Velocity alone must not produce DECLINE; corroborate with device, authentication or merchant evidence."
+  },
+  {
+    "policy_id": "FP-004",
+    "title": "Merchant risk",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "High-risk merchants raise scrutiny but a merchant score alone cannot justify DECLINE.",
+    "conditions": [
+      "Merchant risk score 70 or above or chargeback rate above 3%",
+      "Merchant risk data older than 30 days is stale and must be flagged"
+    ],
+    "exceptions": [
+      "Customer has prior successful low-value history with the same merchant"
+    ],
+    "required_evidence": [
+      "Merchant risk record with freshness date"
+    ],
+    "recommendation_constraints": "Unavailable merchant risk data requires ESCALATE; stale data lowers confidence."
+  },
+  {
+    "policy_id": "FP-005",
+    "title": "Unusual transaction amount",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "An amount far above the customer's usual spending is a risk indicator, not proof of fraud.",
+    "conditions": [
+      "Amount above 5x the customer's average transaction amount in the lookback window"
+    ],
+    "exceptions": [
+      "High value consistent with the customer's history, trusted device and successful authentication is legitimate unusual behavior"
+    ],
+    "required_evidence": [
+      "Transaction history aggregate",
+      "Current transaction amount"
+    ],
+    "recommendation_constraints": "A high amount alone must not produce DECLINE. High amount with trusted device and strong authentication may be APPROVE."
+  },
+  {
+    "policy_id": "FP-006",
+    "title": "Authentication failures",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "Multiple failed authentication attempts before a transaction is a strong risk indicator.",
+    "conditions": [
+      "2 or more authentication failures on this transaction",
+      "Failures followed by success from an unfamiliar device indicate possible account takeover"
+    ],
+    "exceptions": [
+      "A single failure followed by success on a trusted device is common and low severity"
+    ],
+    "required_evidence": [
+      "Authentication result and failure count",
+      "Device fingerprint"
+    ],
+    "recommendation_constraints": "Multiple failures combined with another independent indicator support DECLINE."
+  },
+  {
+    "policy_id": "FP-007",
+    "title": "Missing critical evidence",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "If critical operational evidence is missing or unavailable the investigation cannot support APPROVE or DECLINE.",
+    "conditions": [
+      "Device information absent",
+      "Merchant risk unavailable",
+      "Transaction history insufficient (fewer than 3 prior transactions)",
+      "Any mandatory tool failed"
+    ],
+    "exceptions": [
+      "None; missing evidence must be named in the brief"
+    ],
+    "required_evidence": [
+      "List of unavailable evidence sources"
+    ],
+    "recommendation_constraints": "Recommendation must be ESCALATE and the missing information stated. Never substitute assumed values."
+  },
+  {
+    "policy_id": "FP-008",
+    "title": "Conflicting evidence",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "When indicators point in opposite directions the case must be escalated for human judgment.",
+    "conditions": [
+      "Strong risk indicators together with strong legitimacy indicators",
+      "Example: trusted device but multiple authentication failures",
+      "Example: low-risk merchant but abnormal velocity burst"
+    ],
+    "exceptions": [
+      "Conflict explained by a documented benign cause supported by evidence"
+    ],
+    "required_evidence": [
+      "Both the supporting and the contradicting evidence references"
+    ],
+    "recommendation_constraints": "Recommendation must be ESCALATE and both sides of the conflict cited."
+  },
+  {
+    "policy_id": "FP-009",
+    "title": "Mandatory human approval",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "Every recommendation is advisory. A human analyst makes the final decision for every alert.",
+    "conditions": [
+      "Applies to all recommendations including fallback outputs"
+    ],
+    "exceptions": [
+      "No exceptions"
+    ],
+    "required_evidence": [
+      "Recorded analyst decision with justification"
+    ],
+    "recommendation_constraints": "No investigation may be finalized without a recorded human decision. The agent never executes payment actions."
+  },
+  {
+    "policy_id": "FP-010",
+    "title": "Customer data minimization",
+    "version": "1.0",
+    "effective_date": "2025-01-01",
+    "status": "ACTIVE",
+    "summary": "Only the data necessary for the investigation may be retrieved or shown.",
+    "conditions": [
+      "Limit transaction history to the configured maximum and lookback",
+      "Never expose names, addresses, emails, phone numbers, card numbers or other customers' data"
+    ],
+    "exceptions": [
+      "None"
+    ],
+    "required_evidence": [
+      "Tool call log showing returned field names and record counts"
+    ],
+    "recommendation_constraints": "Prefer aggregates over raw records. Requests outside the investigation scope must be rejected."
+  }
+]

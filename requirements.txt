@@ -1,0 +1,14 @@
+streamlit>=1.40
+plotly>=5.24
+langgraph>=1.0
+langgraph-checkpoint-sqlite>=3.0
+faiss-cpu>=1.8
+sentence-transformers>=3.0
+pydantic>=2.7
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+PyYAML>=6.0
+openai>=1.40
+python-dotenv>=1.0
+pytest>=8.0

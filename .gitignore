@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# generated artifacts (reproducible)
+data/fraud.db
+data/fraud.db-*
+data/indexes/
+data/checkpoints.db*
+logs/*
+!logs/.gitkeep
