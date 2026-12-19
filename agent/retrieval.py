@@ -122,12 +122,41 @@ def build_policy_index(embed_model: str | None = None, as_of: str | None = None)
     return idx
 
 
-def build_precedent_index(embed_model: str | None = None) -> VectorIndex:
-    """Static precedents only here; fraud_memory.py adds/rebuilds dynamic records from SQLite."""
+ACTIVE_MEMORY = ("VERIFIED", "CORRECTED")
+
+
+def summary_hash(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
+
+
+def dynamic_meta(row) -> dict:
+    return dict(source="dynamic", memory_id=row["memory_id"], case_id=row["memory_id"], fraud_category=row["fraud_category"],
+                verified_outcome="CONFIRMED_FRAUD", resolved_at=row["confirmed_at"], text=row["sanitized_summary"],
+                summary_hash=summary_hash(row["sanitized_summary"]))
+
+
+def build_precedent_index(embed_model: str | None = None, db: str | None = None, all_active: bool = False) -> VectorIndex:
+    """Static precedents + (when db given) ACTIVE, INDEXED fraud-memory rows from SQLite (authoritative).
+    Rows that are PENDING/FAILED/INVALIDATED are not searchable until recovered/rebuilt."""
     embed_model = embed_model or model_name()
-    prec = load_precedents()
+    docs, metas = [], []
+    for p in load_precedents():
+        docs.append(p["text"]); metas.append(p)
+    if db:
+        from data.database import connect
+        c = connect(db)
+        try:
+            extra = "" if all_active else " AND index_status='INDEXED'"      # normal start: only rows already indexed
+            rows = c.execute("SELECT * FROM fraud_memory WHERE verification_status IN ('VERIFIED','CORRECTED')" + extra +
+                             " ORDER BY created_at").fetchall()
+        except Exception:
+            rows = []
+        finally:
+            c.close()
+        for r in rows:
+            docs.append(r["sanitized_summary"]); metas.append(dynamic_meta(r))
     idx = VectorIndex("precedent", embed_model)
-    idx.build([p["text"] for p in prec], prec)
+    idx.build(docs, metas)
     return idx
 
 
@@ -142,11 +171,22 @@ def policy_index() -> VectorIndex:
     return _cache[key]
 
 
-def precedent_index(refresh: bool = False) -> VectorIndex:
-    key = ("precedent", model_name())
+def precedent_index(db: str | None = None, refresh: bool = False) -> VectorIndex:
+    """Cached per (embedding model, database). Memory writes update the cached index in place; rebuild/invalidate
+    callers use drop_precedent_cache()."""
+    key = ("precedent", model_name(), str(db))
     if refresh or key not in _cache:
-        _cache[key] = build_precedent_index()
+        _cache[key] = build_precedent_index(db=db)
     return _cache[key]
+
+
+def set_precedent_index(db: str | None, idx: VectorIndex) -> None:
+    _cache[("precedent", model_name(), str(db))] = idx
+
+
+def drop_precedent_cache(db: str | None = None) -> None:
+    for k in [k for k in _cache if k[0] == "precedent" and (db is None or k[2] == str(db))]:
+        _cache.pop(k)
 
 
 def clear_cache() -> None:
@@ -160,15 +200,16 @@ def search_policies(query: str, k: int, min_score: float, as_of: str | None = No
     return policy_index().search(query, k, min_score, ok)
 
 
-def search_precedents(query: str, k: int, min_score: float, as_of: str | None = None, source: str = "static") -> list[dict]:
+def search_precedents(query: str, k: int, min_score: float, as_of: str | None = None, source: str = "static",
+                      db: str | None = None) -> list[dict]:
     def ok(m):
         return m.get("source") == source and (as_of is None or m.get("resolved_at", "") < as_of)
-    return precedent_index().search(query, k, min_score, ok)
+    return precedent_index(db).search(query, k, min_score, ok)
 
 
-def warm_up() -> None:
+def warm_up(db: str | None = None) -> None:
     """Load the embedding model and build both indexes. Call at app/investigation start, OUTSIDE tool
     timeouts, so the first tool call is not charged the cold-start cost."""
     policy_index()
-    precedent_index()
+    precedent_index(db)
     encode_queries(["warm up"])

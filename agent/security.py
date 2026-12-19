@@ -15,6 +15,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from agent import fraud_memory as FM
 from agent import tools as T
 from agent.schemas import Scope, ToolResult
 from data.database import ROOT, audit, connect, db_path, load_settings
@@ -67,12 +68,17 @@ TOOLS: dict[str, dict[str, Any]] = {
         count_key="records", required={"records"},
         allow={"records": {"case_id", "fraud_category", "verified_outcome", "case_text_untrusted", "policy_refs",
                            "resolved_at", "source", "score"}, "min_score": None}),
+    "search_similar_fraud_cases": dict(
+        params=T.NoParams, handler=FM.search_similar_fraud_cases_handler, critical=False, sim="retrieval_outage",
+        count_key="records", feature="fraud_memory", required={"records"},
+        allow={"records": {"case_id", "fraud_category", "verified_outcome", "combined", "semantic", "structured", "matching",
+                           "differing", "policy_refs", "summary", "source", "confirmed_at"}, "min_combined": None, "note": None}),
     "get_fraud_pattern_statistics": dict(
         params=T.StatsParams, handler=T.get_fraud_pattern_statistics, critical=False, sim=None, count_key=None,
         required={"total_cases"},
-        allow={k: None for k in ["fraud_category", "total_cases", "confirmed_fraud", "confirmed_legitimate"]}),
+        allow={k: None for k in ["fraud_category", "total_cases", "confirmed_fraud", "confirmed_legitimate", "memory_confirmed_fraud"]}),
 }
-# search_similar_fraud_cases is registered by agent/fraud_memory.py (Phase 4).
+# save_confirmed_fraud_case is deliberately NOT registered here: it is a restricted backend function.
 
 ID_FIELDS = ("alert_id", "transaction_id", "customer_id", "device_id", "merchant_id")
 MAX_CALLS_PER_INVESTIGATION = 25
@@ -111,7 +117,8 @@ class Gateway:
                  log_path: str | Path | None = None, extra_sim: set[str] | None = None):
         self.scope = scope
         self.settings = settings or load_settings()
-        self.features = (agent_cfg or {}).get("features", {})
+        self.agent_cfg = agent_cfg or {}
+        self.features = self.agent_cfg.get("features", {})
         self.deadline = deadline                      # absolute time.monotonic() value
         self.db = Path(database) if database else db_path()
         self.log_path = Path(log_path) if log_path else ROOT / self.settings["paths"]["logs"] / "tool_calls.jsonl"
@@ -128,12 +135,13 @@ class Gateway:
         t0 = time.perf_counter()
         ts = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         params = params if isinstance(params, dict) else {}
+        tool_label = tool if isinstance(tool, str) else str(tool)[:60]
         res = self._run(tool, params, t0)
         res.duration_ms = round((time.perf_counter() - t0) * 1000, 2)
         self.calls.append(res)
-        self._log(ts, tool, params, res)
+        self._log(ts, tool_label, params, res)
         if res.rejected:
-            self._audit_reject(tool, params, res)
+            self._audit_reject(tool_label, params, res)
         elif not res.ok:
             self.failures.append(dict(tool=tool, category=res.error_category,
                                       critical=bool(TOOLS.get(tool, {}).get("critical"))))
@@ -153,9 +161,11 @@ class Gateway:
         return ToolResult(tool=tool, ok=False, error_category=cat, error=msg, rejected=True)
 
     def _run(self, tool: str, params: dict, t0: float) -> ToolResult:
+        if not isinstance(tool, str):
+            return self._reject(str(tool)[:60], "UNKNOWN_TOOL", "tool name must be a string")
         spec = TOOLS.get(tool)
-        if spec is None or not isinstance(tool, str):
-            return self._reject(str(tool)[:60], "UNKNOWN_TOOL", "tool is not in the registry")
+        if spec is None:
+            return self._reject(tool[:60], "UNKNOWN_TOOL", "tool is not in the registry")
         if not self._feature_ok(spec):
             return self._reject(tool, "TOOL_NOT_AVAILABLE", f"tool disabled for agent version {self.scope.agent_version}")
         if len(self.calls) >= MAX_CALLS_PER_INVESTIGATION or self._per_tool.get(tool, 0) >= MAX_CALLS_PER_TOOL:
@@ -237,7 +247,8 @@ class Gateway:
                 time.sleep(delay)
             conn = connect(self.db)
             try:
-                ctx = dict(limits=self.settings["limits"], retrieval=self.settings["retrieval"])
+                ctx = dict(limits=self.settings["limits"], retrieval=self.settings["retrieval"], db=str(self.db),
+                           agent=self.agent_cfg)
                 out = spec["handler"](conn, self.scope, p, ctx)
             finally:
                 conn.close()

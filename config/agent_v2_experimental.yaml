@@ -1,0 +1,22 @@
+# EXPERIMENTAL REGRESSION CONFIG - NOT FOR PRODUCTION.
+# A plausible "catch more fraud" tuning of V2 kept so the rollback demo uses a REAL, reproducible regression.
+# Differences vs V2: very low risk tolerance (approve only <=5, decline from 8), mild indicators count as corroboration,
+# lower confidence gate, memory no longer escalates APPROVE, uncalibrated spec-start similarity cutoff.
+# Mandatory escalation rules (missing evidence, conflicts, unvalidated claims, security) CANNOT be configured away. Any regression it shows must be MEASURED, never asserted.
+version: V2_EXPERIMENTAL
+description: "EXPERIMENTAL: aggressive decline eligibility (V2 + risky tuning). Used only to demonstrate rollback to V1."
+experimental: true
+features:
+  customer_cases: true
+  fraud_memory: true
+  hybrid_similarity: true
+  enhanced_conflict_detection: true
+recommendation:
+  confidence_threshold: 0.55         # risky: lowered from 0.85
+  approve_max_risk: 5
+  decline_min_risk: 8
+  decline_min_indicators: 1
+  count_mild_indicators: true        # risky: mild indicators count as corroboration
+  memory_escalates_approve: false
+similarity: {semantic_weight: 0.60, structured_weight: 0.40, threshold: 0.80}   # uncalibrated spec start value
+prompt_version: "brief-v2"

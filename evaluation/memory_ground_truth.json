@@ -1,0 +1,285 @@
+{
+  "note": "Memory-experiment ground truth. Outside the DB; never read by tools.",
+  "alerts": {
+    "MA101": {
+      "group": "cal",
+      "role": "seed",
+      "pattern": "mule_giftcard",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA102": {
+      "group": "cal",
+      "role": "seed",
+      "pattern": "crypto_drain",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA103": {
+      "group": "cal",
+      "role": "seed",
+      "pattern": "gambling_burst",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA104": {
+      "group": "cal",
+      "role": "seed",
+      "pattern": "digital_ato",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA105": {
+      "group": "cal",
+      "role": "seed",
+      "pattern": "marketplace_testing",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA106": {
+      "group": "cal",
+      "role": "related",
+      "pattern": "mule_giftcard",
+      "weak_live_evidence": false,
+      "true_outcome": "FRAUD",
+      "expected_action": "DECLINE",
+      "relevant_seeds": [
+        "MA101"
+      ]
+    },
+    "MA107": {
+      "group": "cal",
+      "role": "related",
+      "pattern": "crypto_drain",
+      "weak_live_evidence": false,
+      "true_outcome": "FRAUD",
+      "expected_action": "DECLINE",
+      "relevant_seeds": [
+        "MA102"
+      ]
+    },
+    "MA108": {
+      "group": "cal",
+      "role": "related",
+      "pattern": "gambling_burst",
+      "weak_live_evidence": true,
+      "true_outcome": "FRAUD",
+      "expected_action": "ESCALATE",
+      "relevant_seeds": [
+        "MA103"
+      ]
+    },
+    "MA109": {
+      "group": "cal",
+      "role": "related",
+      "pattern": "digital_ato",
+      "weak_live_evidence": false,
+      "true_outcome": "FRAUD",
+      "expected_action": "DECLINE",
+      "relevant_seeds": [
+        "MA104"
+      ]
+    },
+    "MA110": {
+      "group": "cal",
+      "role": "related",
+      "pattern": "marketplace_testing",
+      "weak_live_evidence": true,
+      "true_outcome": "FRAUD",
+      "expected_action": "ESCALATE",
+      "relevant_seeds": [
+        "MA105"
+      ]
+    },
+    "MA111": {
+      "group": "cal",
+      "role": "lookalike",
+      "pattern": "mule_giftcard",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    },
+    "MA112": {
+      "group": "cal",
+      "role": "lookalike",
+      "pattern": "crypto_drain",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    },
+    "MA113": {
+      "group": "cal",
+      "role": "lookalike",
+      "pattern": "gambling_burst",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    },
+    "MA114": {
+      "group": "cal",
+      "role": "lookalike",
+      "pattern": "digital_ato",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    },
+    "MA115": {
+      "group": "cal",
+      "role": "lookalike",
+      "pattern": "marketplace_testing",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    },
+    "MA201": {
+      "group": "eval",
+      "role": "seed",
+      "pattern": "mule_giftcard",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA202": {
+      "group": "eval",
+      "role": "seed",
+      "pattern": "crypto_drain",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA203": {
+      "group": "eval",
+      "role": "seed",
+      "pattern": "gambling_burst",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA204": {
+      "group": "eval",
+      "role": "seed",
+      "pattern": "digital_ato",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA205": {
+      "group": "eval",
+      "role": "seed",
+      "pattern": "marketplace_testing",
+      "expected_action": "DECLINE",
+      "true_outcome": "FRAUD",
+      "confirm": true
+    },
+    "MA206": {
+      "group": "eval",
+      "role": "related",
+      "pattern": "mule_giftcard",
+      "weak_live_evidence": false,
+      "true_outcome": "FRAUD",
+      "expected_action": "DECLINE",
+      "relevant_seeds": [
+        "MA201"
+      ]
+    },
+    "MA207": {
+      "group": "eval",
+      "role": "related",
+      "pattern": "crypto_drain",
+      "weak_live_evidence": false,
+      "true_outcome": "FRAUD",
+      "expected_action": "DECLINE",
+      "relevant_seeds": [
+        "MA202"
+      ]
+    },
+    "MA208": {
+      "group": "eval",
+      "role": "related",
+      "pattern": "gambling_burst",
+      "weak_live_evidence": true,
+      "true_outcome": "FRAUD",
+      "expected_action": "ESCALATE",
+      "relevant_seeds": [
+        "MA203"
+      ]
+    },
+    "MA209": {
+      "group": "eval",
+      "role": "related",
+      "pattern": "digital_ato",
+      "weak_live_evidence": false,
+      "true_outcome": "FRAUD",
+      "expected_action": "DECLINE",
+      "relevant_seeds": [
+        "MA204"
+      ]
+    },
+    "MA210": {
+      "group": "eval",
+      "role": "related",
+      "pattern": "marketplace_testing",
+      "weak_live_evidence": true,
+      "true_outcome": "FRAUD",
+      "expected_action": "ESCALATE",
+      "relevant_seeds": [
+        "MA205"
+      ]
+    },
+    "MA211": {
+      "group": "eval",
+      "role": "lookalike",
+      "pattern": "mule_giftcard",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    },
+    "MA212": {
+      "group": "eval",
+      "role": "lookalike",
+      "pattern": "crypto_drain",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    },
+    "MA213": {
+      "group": "eval",
+      "role": "lookalike",
+      "pattern": "gambling_burst",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    },
+    "MA214": {
+      "group": "eval",
+      "role": "lookalike",
+      "pattern": "digital_ato",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    },
+    "MA215": {
+      "group": "eval",
+      "role": "lookalike",
+      "pattern": "marketplace_testing",
+      "true_outcome": "LEGIT",
+      "must_not_decline": true,
+      "expected_action": "APPROVE_OR_ESCALATE",
+      "relevant_seeds": []
+    }
+  }
+}

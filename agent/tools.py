@@ -185,7 +185,7 @@ def search_fraud_policy(conn, scope: Scope, p: SearchParams, ctx) -> dict:
 def search_case_precedents(conn, scope: Scope, p: SearchParams, ctx) -> dict:
     lim, rt = ctx["limits"], ctx["retrieval"]
     k = min(p.top_k or lim["precedent_top_k"], lim["precedent_top_k"])
-    res = retrieval.search_precedents(p.query, k, rt["precedent_min_score"], scope.as_of, source="static")
+    res = retrieval.search_precedents(p.query, k, rt["precedent_min_score"], scope.as_of, source="static", db=ctx.get("db"))
     keep = ("case_id", "fraud_category", "verified_outcome", "text", "policy_refs", "resolved_at", "source", "score")
     out = []
     for r in res:
@@ -199,5 +199,10 @@ def get_fraud_pattern_statistics(conn, scope: Scope, p: StatsParams, ctx) -> dic
     rows = conn.execute("SELECT verified_outcome o, COUNT(*) n FROM cases WHERE fraud_category = ? AND resolved_at < ? "
                         "GROUP BY verified_outcome", (p.fraud_category, scope.as_of)).fetchall()
     c = {r["o"]: r["n"] for r in rows}
-    return dict(fraud_category=p.fraud_category, total_cases=sum(c.values()),
-                confirmed_fraud=c.get("CONFIRMED_FRAUD", 0), confirmed_legitimate=c.get("CONFIRMED_LEGITIMATE", 0))
+    out = dict(fraud_category=p.fraud_category, total_cases=sum(c.values()),
+               confirmed_fraud=c.get("CONFIRMED_FRAUD", 0), confirmed_legitimate=c.get("CONFIRMED_LEGITIMATE", 0))
+    if (ctx.get("agent") or {}).get("features", {}).get("fraud_memory"):     # V2: active verified memory, no future leakage
+        rows = conn.execute("SELECT structured_features_json f FROM fraud_memory WHERE fraud_category=? "
+                            "AND verification_status IN ('VERIFIED','CORRECTED')", (p.fraud_category,)).fetchall()
+        out["memory_confirmed_fraud"] = sum(1 for r in rows if json.loads(r["f"]).get("source_transaction_ts", "") < scope.as_of)
+    return out

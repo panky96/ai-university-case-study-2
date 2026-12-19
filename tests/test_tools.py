@@ -152,8 +152,11 @@ def test_precedents_static_only_max2(mk):
 
 
 def test_stats_aggregate_only(mk):
-    r = mk(scenario="normal").execute("get_fraud_pattern_statistics", {"fraud_category": "card_testing"})
-    assert r.ok and set(r.data) == {"fraud_category", "total_cases", "confirmed_fraud", "confirmed_legitimate"}
+    base = {"fraud_category", "total_cases", "confirmed_fraud", "confirmed_legitimate"}
+    r1 = mk(version="V1", scenario="normal").execute("get_fraud_pattern_statistics", {"fraud_category": "card_testing"})
+    r2 = mk(version="V2", scenario="normal").execute("get_fraud_pattern_statistics", {"fraud_category": "card_testing"})
+    assert r1.ok and set(r1.data) == base                                   # V1: static cases only
+    assert r2.ok and set(r2.data) == base | {"memory_confirmed_fraud"}      # V2: + verified memory count
 
 
 @pytest.mark.parametrize("flag,tool", [("transaction_tool_failure", "get_transaction_history"),
@@ -208,3 +211,11 @@ def test_ground_truth_unreachable_from_tools(mk, dbpath):
     names = {r["name"] for r in c.execute("SELECT name FROM sqlite_master")}
     assert not any("truth" in n.lower() for n in names)
     assert "ground_truth" not in open(ROOT / "agent/tools.py").read()
+
+
+@pytest.mark.parametrize("bad", [["x"], {"a": 1}, None, 5])
+def test_non_string_tool_name_rejected_and_audited(mk, dbpath, bad):
+    g = mk(scenario="normal")
+    r = g.execute(bad, {})
+    assert r.rejected and r.error_category == "UNKNOWN_TOOL"
+    assert g.violations and json.loads(open(g.log_path).readlines()[-1])["success"] is False

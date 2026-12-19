@@ -195,7 +195,8 @@ def assess(ev: dict, cfg: dict, memory: Optional[list[dict]] = None) -> Assessme
     mild_merchant = any(i.code == "MERCHANT" for i in A.indicators)
     A.approve_eligible = (clean and A.base_score <= rec.get("approve_max_risk", 15) and not high
                           and len(A.legit_signals) >= 2 and not mild_merchant)
-    A.decline_eligible = (clean and A.base_score >= rec["decline_min_risk"] and A.n_high >= rec["decline_min_indicators"])
+    n_corrob = len({i.code for i in A.indicators}) if rec.get("count_mild_indicators") else A.n_high
+    A.decline_eligible = (clean and A.base_score >= rec["decline_min_risk"] and n_corrob >= rec["decline_min_indicators"])
     A.rules_recommendation = "APPROVE" if A.approve_eligible else "DECLINE" if A.decline_eligible else "ESCALATE"
 
     # ---- confidence (deterministic; policy_support filled by caller via with_policy_support)

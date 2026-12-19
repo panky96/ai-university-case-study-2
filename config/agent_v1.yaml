@@ -10,5 +10,5 @@ recommendation:
   approve_max_risk: 15
   decline_min_risk: 70
   decline_min_indicators: 2
-similarity: {semantic_weight: 0.60, structured_weight: 0.40, threshold: 0.80}
+similarity: {semantic_weight: 0.60, structured_weight: 0.40, threshold: 0.94}   # start 0.80 -> 0.94 (evaluation/results/similarity_calibration.json, cal group, small-sample)
 prompt_version: "brief-v1"

@@ -1,11 +1,11 @@
 # Requirement Traceability Matrix
 
-Status values: NOT STARTED / IN PROGRESS / COMPLETE (only with executed evidence). Last updated after Phase 3 (84 tests passing).
+Status values: NOT STARTED / IN PROGRESS / COMPLETE (only with executed evidence). Last updated after Phase 4 (103 tests passing).
 
 | # | Acceptance item (prompt §41) | Implementation | Evidence | Status |
 |---|---|---|---|---|
 | 1 | Runs locally with Streamlit | app.py, ui/ | – | NOT STARTED |
-| 2 | Tools perform actual queries | agent/tools.py | tests/test_tools.py: 9 tools' handlers run real SQL (8 registered; search_similar_fraud_cases in Phase 4) – passing | IN PROGRESS |
+| 2 | Tools perform actual queries | agent/tools.py, fraud_memory.py | tests/test_tools.py + test_fraud_memory.py: all 9 tools registered and run real queries – passing | IN PROGRESS |
 | 3 | Tool calls observable | agent/security.py, logs/tool_calls.jsonl | log-record fields test passing; UI trace pending | IN PROGRESS |
 | 4 | Separate policy/history indexes | agent/retrieval.py | separate VectorIndex objects; dynamic memory pending Phase 4 | IN PROGRESS |
 | 5 | Whole-clause policy chunks | data/policies.json, retrieval.py | test_policy_search_returns_whole_clause... passing | COMPLETE |
@@ -17,11 +17,11 @@ Status values: NOT STARTED / IN PROGRESS / COMPLETE (only with executed evidence
 | 11 | Mandatory escalation enforced | graph.py n_constraints, risk_engine.py | test_deterministic_rules_override_incompatible_proposal (4 cases), missing/conflict/insufficient/stale tests passing | COMPLETE |
 | 12 | Human approval not bypassable | graph.py submit_review, DB trigger trg_resolve_requires_decision | test_cannot_resolve_without_human_decision, duplicate/immutable decision tests passing | COMPLETE |
 | 13 | Human decision separate from AI rec | analyst_decisions table, graph.py | test_decision_saved_separately_and_duplicate_blocked passing | COMPLETE |
-| 14 | Confirmed fraud → memory | agent/fraud_memory.py | – | NOT STARTED |
-| 15 | Memory searchable | fraud_memory.py | – | NOT STARTED |
-| 16 | Unverified can't enter memory | fraud_memory.py | – | NOT STARTED |
-| 17 | Invalidated excluded | fraud_memory.py | – | NOT STARTED |
-| 18 | Matching/differing indicators | similarity in fraud_memory.py | – | NOT STARTED |
+| 14 | Confirmed fraud → memory | agent/fraud_memory.py (save_confirmed_fraud_case), graph.py n_update_memory | test_confirmed_fraud_saved_indexed_and_searchable; real flow run on 5 seeds (~50 ms to searchable) | COMPLETE |
+| 15 | Memory searchable | fraud_memory.py, retrieval.py | saved record found by hybrid_search; persists across restart (test_memory_persists_across_restart); rebuild from SQLite tested | COMPLETE |
+| 16 | Unverified can't enter memory | fraud_memory.py | test_only_confirmed_fraud_enters_memory, test_unverified_or_unreviewed_write_rejected, test_memory_write_is_not_an_llm_tool, duplicate + malicious-summary tests passing | COMPLETE |
+| 17 | Invalidated excluded | fraud_memory.py | test_invalidated_case_excluded_even_if_vector_remains (stale vector kept in FAISS, filtered by SQLite) | COMPLETE |
+| 18 | Matching/differing indicators | fraud_memory.py (hybrid_search), schemas.SimilarCase | test_similarity_output_shape_and_limits passing; UI display pending Phase 6 | IN PROGRESS |
 | 19 | Two real versions | config/agent_v1.yaml, agent_v2.yaml | configs exist; behavior pending | IN PROGRESS |
 | 20 | Rollback changes behavior | version registry | – | NOT STARTED |
 | 21 | Simulated failures → fallback | agent/fallback.py, security.py sim flags | tests: 4 tool/retrieval flags + llm_outage -> FALLBACK, ESCALATE, human review still required. Latency/malformed flags verified at gateway level only | IN PROGRESS |

@@ -30,7 +30,7 @@ from agent import retrieval
 from agent import risk_engine as RE
 from agent import validation as V
 from agent.router import LLMClient, LLMUnavailable, Route, llm_configured, select_route
-from agent.schemas import LLMBrief, Scope
+from agent.schemas import LLMBrief, Scope, SimilarCase
 from agent.security import TOOLS, Gateway, build_scope, sim_flags
 from data.database import ROOT, active_version, audit, connect, load_agent_config, load_settings, transaction
 
@@ -373,6 +373,19 @@ def n_propose(s, run):
             **_sync_evidence(run)}
 
 
+def _engine_numbers(A: RE.Assessment) -> set[str]:
+    """Numbers the deterministic engine itself derived from evidence (ratios, counts, scores): grounded, not invented."""
+    out = set()
+    for v in A.features.values():
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            out |= {f"{v:g}", str(v), f"{v / 100:g}", f"{v / 100:.2f}"}
+    for i in A.indicators:
+        out |= set(V._COMMA.sub("", i.detail).split()) & {x for x in V.NUM_RE.findall(i.detail)}
+        out |= set(V.NUM_RE.findall(i.detail))
+    out |= {str(A.risk_score), str(A.base_score)}
+    return out
+
+
 def _known_ids(s) -> set[str]:
     ids = {s["alert_id"], s["scope"]["transaction_id"], s["scope"]["customer_id"], s["scope"]["merchant_id"], s["investigation_id"]}
     if s["scope"].get("device_id"):
@@ -380,8 +393,8 @@ def _known_ids(s) -> set[str]:
     ids |= set(s["evidence"]) | set(s.get("policies", {})) | set(s.get("precedents", {}))
     for e in s["evidence"].values():
         for r in (e["data"].get("records") or []):
-            if isinstance(r, dict) and r.get("transaction_id"):
-                ids.add(r["transaction_id"])
+            if isinstance(r, dict):
+                ids |= {r[k] for k in ("transaction_id", "case_id") if r.get(k)}
     return ids
 
 
@@ -391,7 +404,8 @@ def n_brief(s, run):
     settings, cfg = load_settings(), load_agent_config(s["agent_version"])
     pred = RE.policy_predicates(A)
     ctx = dict(inv_id=s["investigation_id"], evidence=s["evidence"], retrieved_policies=s.get("policies", {}),
-               retrieved_precedents=s.get("precedents", {}), predicates=pred, known_ids=_known_ids(s))
+               retrieved_precedents=s.get("precedents", {}), predicates=pred, known_ids=_known_ids(s),
+               check_numbers=s["mode"] != "RULES_ONLY", extra_numbers=_engine_numbers(A))     # rules text is code-authored
     if s["mode"] == "RULES_ONLY":
         lb = FB.rules_llm_brief(A, s["refs"], s.get("policies", {}))
         pruned, errs, st = V.validate_llm_brief(lb, **ctx)
@@ -449,8 +463,9 @@ def n_constraints(s, run):
     v = s.get("validation", {})
     if v.get("final_invalid", 0) > 0:
         reasons.append(f"{v['final_invalid']} material claim(s) could not be validated against evidence")
-    if any(x["category"] == "SCOPE_VIOLATION" for x in run.gw.violations):
-        reasons.append("security violation: out-of-scope tool request during investigation")
+    if run.gw.violations:                       # only the LLM can trigger rejections; any of them affects investigation integrity
+        cats = sorted({x["category"] for x in run.gw.violations})
+        reasons.append("security/validation violation: gateway rejected tool request(s): " + ", ".join(cats))
     final = proposed
     if proposed == "ESCALATE":
         reasons.append("recommended escalation (model)") if s["mode"] == "LLM" else None
@@ -460,6 +475,10 @@ def n_constraints(s, run):
         reasons.append("no applicable policy clause retrieved to support the action")
     elif A.confidence < thr:
         reasons.append(f"recommendation confidence {A.confidence:.2f} below threshold {thr}")
+    elif (proposed == "APPROVE" and cfg["recommendation"].get("memory_escalates_approve")
+          and any(m["combined"] >= cfg["similarity"]["threshold"] for m in (s.get("memory") or []))):
+        reasons.append("strong match to a verified fraud pattern: analyst review required "
+                       "(similarity is not a fraud probability; it never justifies DECLINE)")
     if reasons:
         final = "ESCALATE"
     return {"final": dict(recommendation=final, reasons=[r for r in reasons if r], confidence=A.confidence)}
@@ -474,7 +493,11 @@ def n_finalize_brief(s, run):
     just = llm.justification
     if fin["recommendation"] != s.get("proposed"):
         just = f"Recommendation set to {fin['recommendation']} by deterministic safety rules (model proposed {s.get('proposed')}). " + just
-    brief = FB.assemble(inv_id=s["investigation_id"], alert_id=s["alert_id"], version=s["agent_version"], route_label=run.route.label(),
+    similar = [SimilarCase(case_id=m["case_id"], fraud_category=m["fraud_category"], verified_outcome=m["verified_outcome"],
+                           combined=m["combined"], semantic=m["semantic"], structured=m["structured"], matching=m["matching"],
+                           differing=m["differing"], policy_refs=m.get("policy_refs", []), summary=m.get("summary", ""))
+               for m in (s.get("memory") or [])]
+    brief = FB.assemble(inv_id=s["investigation_id"], alert_id=s["alert_id"], version=s["agent_version"], route_label=run.route.label(), similar=similar,
                         mode=mode, evidence=s["by_tool"], A=A, recommendation=fin["recommendation"], proposed=s.get("proposed"),
                         confidence=fin["confidence"], llm=llm, missing=A.missing, reasons=fin["reasons"], duration=dur,
                         removed=s.get("validation", {}).get("final_invalid", 0), justification=just)
@@ -567,12 +590,12 @@ def n_save_decision(s: S) -> dict:
 def n_update_memory(s: S) -> dict:
     if s["review"]["outcome"] != "CONFIRMED_FRAUD":
         return {}
-    try:
-        from agent import fraud_memory
+    from agent import fraud_memory
+    try:                                   # a memory failure must never undo the saved human decision
         res = fraud_memory.save_confirmed_fraud_case(s["investigation_id"], db=s["db"])
-    except ImportError:
-        emit(s["db"], s["investigation_id"], "MEMORY_UPDATE_DEFERRED", s["agent_version"], reason="fraud memory module not implemented yet")
-        res = dict(status="DEFERRED")
+    except Exception as e:
+        emit(s["db"], s["investigation_id"], "MEMORY_UPDATE_FAILED", s["agent_version"], error=type(e).__name__, message=str(e)[:160])
+        res = dict(status="FAILED", error=type(e).__name__)
     return {"result": {**s.get("result", {}), "memory": res}}
 
 
@@ -645,7 +668,10 @@ def start_investigation(alert_id: str, version: Optional[str] = None, db: Option
     finally:
         c.close()
     mode = mode or ("LLM" if llm_configured() else "RULES_ONLY")
-    retrieval.warm_up()                                # cold start excluded from the investigation clock (reported separately)
+    try:                                               # cold start excluded from the investigation clock (reported separately)
+        retrieval.warm_up(db)
+    except Exception as e:                             # embeddings down: retrieval tools will fail -> real fallback path
+        emit(db, inv, "WARM_UP_FAILED", version, error=type(e).__name__, message=str(e)[:120])
     _RUNS[inv] = Run(inv, None, None, None, None)
     state = S(investigation_id=inv, alert_id=alert_id, agent_version=version, db=db, mode=mode, failure=None,
               started_wall=time.time(), trace=[], policies={}, precedents={}, memory=[])
@@ -693,8 +719,11 @@ def submit_review(investigation_id: str, action: str, outcome: str, justificatio
             raise ValueError(f"investigation is {r['status']}; review not possible (duplicate or not ready)")
     finally:
         c.close()
-    out = get_graph(db).invoke(Command(resume=dict(action=action, outcome=outcome, justification=justification, analyst=analyst)),
-                               {"configurable": {"thread_id": investigation_id}})
+    try:
+        out = get_graph(db).invoke(Command(resume=dict(action=action, outcome=outcome, justification=justification, analyst=analyst)),
+                                   {"configurable": {"thread_id": investigation_id}})
+    except sqlite3.IntegrityError:                     # concurrent double submit: UNIQUE(investigation_id) held
+        raise ValueError("a decision was already recorded for this investigation (duplicate submission)")
     return out.get("result", {})
 
 
@@ -706,3 +735,23 @@ def get_investigation(investigation_id: str, db: Optional[str] = None) -> dict:
         return dict(r) if r else {}
     finally:
         c.close()
+
+
+def reap_stale(db: Optional[str] = None, grace_s: int = 120) -> int:
+    """Mark RUNNING investigations that have no live in-process run (e.g. after a restart) as FAILED."""
+    from data.database import db_path
+    c = connect(str(db or db_path()))
+    n = 0
+    try:
+        cutoff = datetime.fromtimestamp(time.time() - grace_s, timezone.utc).isoformat(timespec="seconds")
+        for r in c.execute("SELECT investigation_id, alert_id, agent_version FROM investigations WHERE status='RUNNING' AND created_at < ?", (cutoff,)).fetchall():
+            if r["investigation_id"] in _RUNS:
+                continue
+            with transaction(c):
+                c.execute("UPDATE investigations SET status='FAILED' WHERE investigation_id=?", (r["investigation_id"],))
+                c.execute("UPDATE alerts SET investigation_status='FAILED' WHERE alert_id=?", (r["alert_id"],))
+                audit(c, "INVESTIGATION_FAILED", r["investigation_id"], r["agent_version"], dict(reason="stale RUNNING without live run (restart?)"))
+            n += 1
+    finally:
+        c.close()
+    return n

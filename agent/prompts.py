@@ -35,7 +35,7 @@ def brief_user(proposed: str, catalog: list[dict], policies: list[dict], precede
             '"key_indicators","supporting","contradicting" (lists of {"text","evidence_refs":[ref],"field","value"}), '
             '"policies" (list of {"policy_id","applies_because"}), "precedents" (list of {"case_id","verified_outcome","relevance"}), '
             '"justification" (<=3 sentences, no numbers; refer to claims instead).\n'
-            "Limits: at most 5 key_indicators, 4 supporting, 4 contradicting, 4 policies, 2 precedents; keep each text under 160 characters.\n"
+            "Limits: at most 5 key_indicators, 4 supporting, 4 contradicting, 4 policies, 2 precedents; keep each text under 160 characters; any number in a claim text must be copied exactly from its cited evidence/value.\n"
             "Rules: copy field/value/ref EXACTLY from CLAIM_CATALOG; cite only policies in POLICIES and cases in PRECEDENTS; "
             "contradicting = facts that argue against the proposed action; do not include IDs that are not listed.\n\n"
             "CLAIM_CATALOG:\n" + json.dumps(catalog) + "\n\nPOLICIES:\n" +

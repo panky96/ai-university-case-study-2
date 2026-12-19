@@ -11,7 +11,7 @@ from typing import Any
 
 from agent.schemas import Claim, LLMBrief
 
-ID_RE = re.compile(r"\b(?:EV-[A-Za-z0-9\-]+|CASE-\d{3}|FP-\d{3}|[ACDMT]\d{3,4})\b")
+ID_RE = re.compile(r"\b(?:EV-[A-Za-z0-9\-]+|CASE-\d{3}|MEM-\d{4}|FP-\d{3}|[ACDMT]\d{3,4})\b")
 CATALOG_FIELDS = {
     "get_alert_details": ["amount", "currency", "transaction_channel", "authentication_status",
                           "authentication_failure_count", "initial_risk_score", "account_age_days"],
@@ -45,6 +45,47 @@ def claim_catalog(evidence: dict) -> list[dict]:
     return out
 
 
+_COMMA = re.compile(r"(?<=\d),(?=\d{3})")
+NUM_RE = re.compile(r"(?<![\w.])\d+(?:\.\d+)?")
+
+
+def _evidence_numbers(data) -> set[str]:
+    """Every number that really occurs in a piece of evidence (as a normalised string)."""
+    out: set[str] = set()
+    def walk(x):
+        if isinstance(x, bool):
+            return
+        if isinstance(x, (int, float)):
+            out.add(f"{x:g}")
+            out.add(str(x))
+            if isinstance(x, int) and x >= 100:                      # money is stored in minor units; text may use major units
+                out.update({f"{x / 100:g}", f"{x / 100:.2f}"})
+        elif isinstance(x, str):
+            out.update(n.lstrip("0") or "0" for n in NUM_RE.findall(x))
+        elif isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(data)
+    return out
+
+
+def unsupported_number(text: str, c_value, refs: list, evidence: dict, extra: set | None = None) -> str | None:
+    """Numbers written in claim text must occur in the cited evidence (or be the claim's own value)."""
+    allowed = set(extra or ())
+    for r in refs:
+        if r in evidence:
+            allowed |= _evidence_numbers(evidence[r]["data"])
+    if c_value is not None:
+        allowed |= _evidence_numbers(c_value)
+    for n in NUM_RE.findall(_COMMA.sub("", text or "")):
+        if (n.lstrip("0") or "0") not in allowed and n not in allowed and f"{float(n):g}" not in allowed:
+            return n
+    return None
+
+
 def _eq(a, b) -> bool:
     if isinstance(a, bool) or isinstance(b, bool):
         return a is b
@@ -53,10 +94,14 @@ def _eq(a, b) -> bool:
     return str(a) == str(b)
 
 
-def check_claim(c: Claim, inv_id: str, evidence: dict, require_structured: bool = True) -> str | None:
+def check_claim(c: Claim, inv_id: str, evidence: dict, require_structured: bool = True,
+                check_numbers: bool = True, extra_numbers: set | None = None) -> str | None:
     for ref in c.evidence_refs:
         if ref not in evidence or not ref.startswith(f"EV-{inv_id}-"):
             return f"fabricated_or_foreign_evidence_ref:{ref[:40]}"
+    bad_num = unsupported_number(c.text, c.value, c.evidence_refs, evidence, extra_numbers) if check_numbers else None
+    if bad_num is not None:
+        return f"unsupported_number_in_text:{bad_num}"
     if c.field is None and c.value is None:
         return "unstructured_material_claim" if require_structured else None
     if c.field is None or c.value is None:
@@ -73,7 +118,8 @@ def check_claim(c: Claim, inv_id: str, evidence: dict, require_structured: bool 
 
 
 def validate_llm_brief(b: LLMBrief, *, inv_id: str, evidence: dict, retrieved_policies: dict, retrieved_precedents: dict,
-                       predicates: dict, known_ids: set[str]) -> tuple[LLMBrief, list[str], dict]:
+                       predicates: dict, known_ids: set[str], check_numbers: bool = True,
+                       extra_numbers: set | None = None) -> tuple[LLMBrief, list[str], dict]:
     """Return (pruned brief containing only valid items, error list, stats)."""
     errors: list[str] = []
     total = bad = 0
@@ -83,7 +129,7 @@ def validate_llm_brief(b: LLMBrief, *, inv_id: str, evidence: dict, retrieved_po
         good = []
         for c in claims:
             total += 1
-            err = check_claim(c, inv_id, evidence)
+            err = check_claim(c, inv_id, evidence, True, check_numbers, extra_numbers)
             if err:
                 bad += 1
                 errors.append(f"{label}:{err}")
@@ -112,6 +158,9 @@ def validate_llm_brief(b: LLMBrief, *, inv_id: str, evidence: dict, retrieved_po
             bad += 1; errors.append(f"precedent_outcome_misstated:{p.case_id}")
         else:
             precs.append(p)
+    if check_numbers and NUM_RE.search(_COMMA.sub("", b.justification or "")):                       # justification must reference claims, not state numbers
+        total += 1; bad += 1; errors.append("number_in_justification")
+        b = b.model_copy(update={"justification": NUM_RE.sub("[n]", b.justification)})
     texts = [b.justification] + [c.text for c in b.key_indicators + b.supporting + b.contradicting]
     texts += [p.applies_because for p in b.policies] + [p.relevance for p in b.precedents]
     for t in texts:

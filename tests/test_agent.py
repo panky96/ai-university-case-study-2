@@ -80,7 +80,7 @@ def test_decline_is_not_confirmed_fraud(fresh_db):
     a, r, inv, b = run(fresh_db, "ato")
     G.submit_review(r["investigation_id"], "DECLINE", "UNRESOLVED", "declined pending investigation", "analyst.demo", fresh_db)
     t = audit_types(fresh_db, r["investigation_id"])
-    assert "FRAUD_CONFIRMED" not in t and "MEMORY_UPDATE_DEFERRED" not in t
+    assert "FRAUD_CONFIRMED" not in t and "MEMORY_RECORD_SAVED" not in t
 
 
 def test_duplicate_start_returns_existing(fresh_db):
@@ -136,7 +136,9 @@ def test_deterministic_rules_override_incompatible_proposal(fresh_db, monkeypatc
     G._GRAPHS.clear()
     _, _, inv, b = run(fresh_db, scenario)
     assert b["llm_proposed_recommendation"] == proposed and b["recommendation"] == "ESCALATE"
-    assert any("not eligible" in r or "missing" in r or "conflicting" in r for r in b["escalation_reasons"])
+    expect = {("APPROVE", "ato"): "not eligible", ("APPROVE", "stolen"): "not eligible",
+              ("DECLINE", "missing_device"): "missing critical evidence", ("DECLINE", "conflict"): "conflicting evidence"}[(proposed, scenario)]
+    assert any(expect in r for r in b["escalation_reasons"]), b["escalation_reasons"]
     G._GRAPHS.clear()
 
 
@@ -264,3 +266,42 @@ def test_router_rules(monkeypatch):
     assert R.select_route(80, 5000, False, True).simulated and "SIMULATED" in R.select_route(80, 5000, False, True).label()
     monkeypatch.setenv("LLM_API_KEY", "")
     assert R.select_route(20, 5000, False, True).name == "C"
+
+
+# ------------------------------------------------------------ number grounding in free text (audit finding)
+def test_numbers_in_claim_text_must_exist_in_evidence(vctx):
+    ctx, st = vctx
+    ref = _ref(st, "get_device_fingerprint")
+    rep = st["by_tool"]["get_device_fingerprint"]["device_reputation_score"]
+    ok = LLMBrief(key_indicators=[_claim(ref, "get_device_fingerprint.device_reputation_score", rep, f"Device reputation is {rep}")])
+    assert V.validate_llm_brief(ok, **ctx)[1] == []
+    bad = LLMBrief(key_indicators=[_claim(ref, "get_device_fingerprint.device_reputation_score", rep, "Device reputation is 3 and 9999 seen")])
+    pruned, errs, _ = V.validate_llm_brief(bad, **ctx)
+    assert any("unsupported_number_in_text" in e for e in errs) and pruned.key_indicators == []
+
+
+def test_major_unit_money_text_is_allowed_but_invented_amount_is_not(vctx):
+    ctx, st = vctx
+    ref = _ref(st, "get_alert_details")
+    amt = st["by_tool"]["get_alert_details"]["amount"]
+    good = LLMBrief(key_indicators=[_claim(ref, "get_alert_details.amount", amt, f"Amount is {amt / 100:,.2f} USD")])
+    assert V.validate_llm_brief(good, **ctx)[1] == []
+    bad = LLMBrief(key_indicators=[_claim(ref, "get_alert_details.amount", amt, "Amount is 123456.78 USD")])
+    assert V.validate_llm_brief(bad, **ctx)[1]
+
+
+def test_digits_in_justification_rejected(vctx):
+    ctx, st = vctx
+    _, errs, _ = V.validate_llm_brief(LLMBrief(justification="The customer made 47 purchases."), **ctx)
+    assert "number_in_justification" in errs
+
+
+def test_any_gateway_rejection_forces_escalation(fresh_db, monkeypatch):
+    def bad_propose(s):
+        run = G._RUNS[s["investigation_id"]]
+        run.gw.execute("drop_all_tables", {})                       # abusive LLM-style call
+        return {"proposed": "APPROVE", "proposal_summary": "x"}
+    monkeypatch.setattr(G, "n_propose", bad_propose); G._GRAPHS.clear()
+    _, _, inv, b = run(fresh_db, "normal")
+    assert inv["recommendation"] == "ESCALATE" and any("security/validation violation" in r and "UNKNOWN_TOOL" in r for r in b["escalation_reasons"])
+    G._GRAPHS.clear()
