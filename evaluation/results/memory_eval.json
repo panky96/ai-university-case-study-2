@@ -1,0 +1,627 @@
+{
+  "run_at": "2026-12-19T05:35:47+00:00",
+  "mode": "RULES_ONLY",
+  "design": "control (memory empty) vs memory arm; same fixtures; sequential confirmations before later alerts",
+  "caveat": "9 synthetic alerts; SIMULATED analyst; results are descriptive, not evidence of production benefit",
+  "arms": {
+    "V1_control": {
+      "summary": {
+        "related": {
+          "n": 5,
+          "correct": 5,
+          "cost": 0,
+          "retrieved_total": 0,
+          "relevant_retrieved": 0,
+          "precision_at_3": null,
+          "alerts_with_relevant_hit": 0,
+          "mean_latency_s": 0.344
+        },
+        "lookalike": {
+          "n": 4,
+          "approve": 4,
+          "escalate": 0,
+          "wrongly_declined": 0,
+          "cost": 0,
+          "with_similar_fraud_match": 0
+        },
+        "ingestion": {
+          "attempted": 0,
+          "indexed": 0,
+          "success_rate": null,
+          "mean_time_to_searchable_ms": null
+        },
+        "leakage_violations": 0
+      },
+      "detail": {
+        "version": "V1",
+        "with_memory": false,
+        "ingestion": [],
+        "rows": [
+          {
+            "alert": "AM06",
+            "kind": "related",
+            "family": "ato",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.39,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM07",
+            "kind": "related",
+            "family": "card_testing",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.33,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM08",
+            "kind": "related",
+            "family": "stolen",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.34,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM09",
+            "kind": "related",
+            "family": "velocity_auth",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.34,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM10",
+            "kind": "related",
+            "family": "ato",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.32,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM11",
+            "kind": "lookalike",
+            "family": "new_device_legit",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.2,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM12",
+            "kind": "lookalike",
+            "family": "legit_two_in_hour",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.18,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM13",
+            "kind": "lookalike",
+            "family": "legit_high_value",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.18,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM14",
+            "kind": "lookalike",
+            "family": "legit_auth_hiccup",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.2,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          }
+        ]
+      }
+    },
+    "V1_memory": {
+      "summary": {
+        "related": {
+          "n": 5,
+          "correct": 5,
+          "cost": 0,
+          "retrieved_total": 0,
+          "relevant_retrieved": 0,
+          "precision_at_3": null,
+          "alerts_with_relevant_hit": 0,
+          "mean_latency_s": 0.328
+        },
+        "lookalike": {
+          "n": 4,
+          "approve": 4,
+          "escalate": 0,
+          "wrongly_declined": 0,
+          "cost": 0,
+          "with_similar_fraud_match": 0
+        },
+        "ingestion": {
+          "attempted": 5,
+          "indexed": 5,
+          "success_rate": 1.0,
+          "mean_time_to_searchable_ms": 67.2
+        },
+        "leakage_violations": 0
+      },
+      "detail": {
+        "version": "V1",
+        "with_memory": true,
+        "ingestion": [
+          {
+            "alert": "AM01",
+            "status": "INDEXED",
+            "searchable_ms": 67.6
+          },
+          {
+            "alert": "AM02",
+            "status": "INDEXED",
+            "searchable_ms": 63.7
+          },
+          {
+            "alert": "AM03",
+            "status": "INDEXED",
+            "searchable_ms": 78.7
+          },
+          {
+            "alert": "AM04",
+            "status": "INDEXED",
+            "searchable_ms": 75.8
+          },
+          {
+            "alert": "AM05",
+            "status": "INDEXED",
+            "searchable_ms": 50.1
+          }
+        ],
+        "rows": [
+          {
+            "alert": "AM06",
+            "kind": "related",
+            "family": "ato",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.34,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM07",
+            "kind": "related",
+            "family": "card_testing",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.32,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM08",
+            "kind": "related",
+            "family": "stolen",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.32,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM09",
+            "kind": "related",
+            "family": "velocity_auth",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.32,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM10",
+            "kind": "related",
+            "family": "ato",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.34,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM11",
+            "kind": "lookalike",
+            "family": "new_device_legit",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.21,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM12",
+            "kind": "lookalike",
+            "family": "legit_two_in_hour",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.18,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM13",
+            "kind": "lookalike",
+            "family": "legit_high_value",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.2,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM14",
+            "kind": "lookalike",
+            "family": "legit_auth_hiccup",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.23,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          }
+        ]
+      }
+    },
+    "V2_control": {
+      "summary": {
+        "related": {
+          "n": 5,
+          "correct": 5,
+          "cost": 0,
+          "retrieved_total": 0,
+          "relevant_retrieved": 0,
+          "precision_at_3": null,
+          "alerts_with_relevant_hit": 0,
+          "mean_latency_s": 0.426
+        },
+        "lookalike": {
+          "n": 4,
+          "approve": 4,
+          "escalate": 0,
+          "wrongly_declined": 0,
+          "cost": 0,
+          "with_similar_fraud_match": 0
+        },
+        "ingestion": {
+          "attempted": 0,
+          "indexed": 0,
+          "success_rate": null,
+          "mean_time_to_searchable_ms": null
+        },
+        "leakage_violations": 0
+      },
+      "detail": {
+        "version": "V2",
+        "with_memory": false,
+        "ingestion": [],
+        "rows": [
+          {
+            "alert": "AM06",
+            "kind": "related",
+            "family": "ato",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.46,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM07",
+            "kind": "related",
+            "family": "card_testing",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.41,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM08",
+            "kind": "related",
+            "family": "stolen",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.38,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM09",
+            "kind": "related",
+            "family": "velocity_auth",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.47,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM10",
+            "kind": "related",
+            "family": "ato",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.41,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM11",
+            "kind": "lookalike",
+            "family": "new_device_legit",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.24,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM12",
+            "kind": "lookalike",
+            "family": "legit_two_in_hour",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.27,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM13",
+            "kind": "lookalike",
+            "family": "legit_high_value",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.27,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM14",
+            "kind": "lookalike",
+            "family": "legit_auth_hiccup",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.25,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          }
+        ]
+      }
+    },
+    "V2_memory": {
+      "summary": {
+        "related": {
+          "n": 5,
+          "correct": 5,
+          "cost": 0,
+          "retrieved_total": 3,
+          "relevant_retrieved": 3,
+          "precision_at_3": 1.0,
+          "alerts_with_relevant_hit": 3,
+          "mean_latency_s": 0.46
+        },
+        "lookalike": {
+          "n": 4,
+          "approve": 4,
+          "escalate": 0,
+          "wrongly_declined": 0,
+          "cost": 0,
+          "with_similar_fraud_match": 0
+        },
+        "ingestion": {
+          "attempted": 5,
+          "indexed": 5,
+          "success_rate": 1.0,
+          "mean_time_to_searchable_ms": 57.2
+        },
+        "leakage_violations": 0
+      },
+      "detail": {
+        "version": "V2",
+        "with_memory": true,
+        "ingestion": [
+          {
+            "alert": "AM01",
+            "status": "INDEXED",
+            "searchable_ms": 62.9
+          },
+          {
+            "alert": "AM02",
+            "status": "INDEXED",
+            "searchable_ms": 54.7
+          },
+          {
+            "alert": "AM03",
+            "status": "INDEXED",
+            "searchable_ms": 50.1
+          },
+          {
+            "alert": "AM04",
+            "status": "INDEXED",
+            "searchable_ms": 68.8
+          },
+          {
+            "alert": "AM05",
+            "status": "INDEXED",
+            "searchable_ms": 49.5
+          }
+        ],
+        "rows": [
+          {
+            "alert": "AM06",
+            "kind": "related",
+            "family": "ato",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.5,
+            "similar": [
+              {
+                "case_id": "MEM-ad7cf9b2",
+                "family": "ato",
+                "combined": 0.769,
+                "semantic": 0.615,
+                "structured": 1.0,
+                "same_family": true
+              }
+            ],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM07",
+            "kind": "related",
+            "family": "card_testing",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.41,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM08",
+            "kind": "related",
+            "family": "stolen",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.41,
+            "similar": [
+              {
+                "case_id": "MEM-2598f2d9",
+                "family": "stolen",
+                "combined": 0.787,
+                "semantic": 0.644,
+                "structured": 1.0,
+                "same_family": true
+              }
+            ],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM09",
+            "kind": "related",
+            "family": "velocity_auth",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.42,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM10",
+            "kind": "related",
+            "family": "ato",
+            "expected": "DECLINE",
+            "recommendation": "DECLINE",
+            "latency": 0.56,
+            "similar": [
+              {
+                "case_id": "MEM-ad7cf9b2",
+                "family": "ato",
+                "combined": 0.769,
+                "semantic": 0.615,
+                "structured": 1.0,
+                "same_family": true
+              }
+            ],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM11",
+            "kind": "lookalike",
+            "family": "new_device_legit",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.3,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM12",
+            "kind": "lookalike",
+            "family": "legit_two_in_hour",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.26,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM13",
+            "kind": "lookalike",
+            "family": "legit_high_value",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.25,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          },
+          {
+            "alert": "AM14",
+            "kind": "lookalike",
+            "family": "legit_auth_hiccup",
+            "expected": "APPROVE",
+            "recommendation": "APPROVE",
+            "latency": 0.26,
+            "similar": [],
+            "leakage": 0,
+            "reasons": []
+          }
+        ]
+      }
+    }
+  }
+}

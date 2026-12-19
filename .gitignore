@@ -11,3 +11,4 @@ data/indexes/
 data/checkpoints.db*
 logs/*
 !logs/.gitkeep
+data/fraud.db.checkpoints*

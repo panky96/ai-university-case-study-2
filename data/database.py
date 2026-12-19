@@ -149,6 +149,19 @@ CREATE TABLE IF NOT EXISTS sim_flags (
     flag TEXT PRIMARY KEY,
     enabled INTEGER NOT NULL DEFAULT 0
 );
+-- Live feed: simulated incoming events, screened by a polling worker; suspicious ones become alerts (tickets).
+CREATE TABLE IF NOT EXISTS live_events (
+    event_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    transaction_id TEXT NOT NULL UNIQUE REFERENCES transactions(transaction_id),
+    submitted_at TEXT NOT NULL,
+    source_preset TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'PENDING'
+        CHECK (status IN ('PENDING','SCREENING','SCREENED_NO_ALERT','ALERT_CREATED','ERROR')),
+    alert_id TEXT REFERENCES alerts(alert_id),
+    screening_signals TEXT NOT NULL DEFAULT '[]',
+    screening_score INTEGER,
+    screened_at TEXT
+);
 -- Backend enforcement of mandatory human review (not just UI): cannot resolve without a recorded decision.
 CREATE TRIGGER IF NOT EXISTS trg_resolve_requires_decision
 BEFORE UPDATE OF status ON investigations
@@ -158,6 +171,11 @@ CREATE TRIGGER IF NOT EXISTS trg_no_insert_resolved
 BEFORE INSERT ON investigations
 WHEN NEW.status = 'RESOLVED'
 BEGIN SELECT RAISE(ABORT, 'investigation cannot be created already resolved'); END;
+-- Red-team finding RT-17: verified fraud memory can only be written for a human-confirmed fraud decision (DB-enforced).
+CREATE TRIGGER IF NOT EXISTS trg_memory_requires_confirmed_fraud
+BEFORE INSERT ON fraud_memory
+WHEN NOT EXISTS (SELECT 1 FROM analyst_decisions WHERE investigation_id = NEW.source_investigation_id AND fraud_outcome = 'CONFIRMED_FRAUD')
+BEGIN SELECT RAISE(ABORT, 'verified fraud memory requires a human-confirmed fraud decision'); END;
 CREATE TRIGGER IF NOT EXISTS trg_decisions_immutable_u
 BEFORE UPDATE ON analyst_decisions BEGIN SELECT RAISE(ABORT, 'analyst decisions are immutable'); END;
 CREATE TRIGGER IF NOT EXISTS trg_decisions_immutable_d
@@ -212,3 +230,44 @@ def load_agent_config(version: str) -> dict:
 def active_version(conn) -> str:
     r = conn.execute("SELECT agent_version FROM version_registry ORDER BY id DESC LIMIT 1").fetchone()
     return r["agent_version"] if r else "V1"
+
+
+# ----------------------------------------------------------------- version registry + simulation flags
+VERSIONS = {"V1": "Baseline", "V2": "Current (memory, customer cases, enhanced conflicts)",
+            "V2_EXPERIMENTAL": "EXPERIMENTAL regression configuration (for the rollback demo only)"}
+SIM_FLAGS = ["llm_outage", "transaction_tool_failure", "device_tool_failure", "merchant_tool_failure",
+             "retrieval_outage", "tool_latency", "malformed_tool_response"]
+
+
+def activate_version(conn, version: str, actor: str, action: str = "ACTIVATE") -> None:
+    """Switch the active version for NEW investigations. In-flight investigations stay pinned to theirs.
+    Fraud memory is never touched (rollback does not delete verified knowledge)."""
+    from datetime import datetime, timezone
+    if version not in VERSIONS:
+        raise ValueError("unknown agent version")
+    with transaction(conn):
+        conn.execute("INSERT INTO version_registry(agent_version,action,activated_at,actor) VALUES (?,?,?,?)",
+                     (version, action, datetime.now(timezone.utc).isoformat(timespec="seconds"), actor))
+        audit(conn, "VERSION_ROLLBACK" if action == "ROLLBACK" else "VERSION_ACTIVATION", None, version,
+              dict(actor=actor, action=action))
+
+
+def rollback_to_v1(conn, actor: str) -> None:
+    activate_version(conn, "V1", actor, "ROLLBACK")
+
+
+def version_history(conn, limit: int = 20) -> list[dict]:
+    return [dict(r) for r in conn.execute("SELECT * FROM version_registry ORDER BY id DESC LIMIT ?", (limit,))]
+
+
+def set_sim_flag(conn, flag: str, enabled: bool) -> None:
+    if flag not in SIM_FLAGS:
+        raise ValueError("unknown simulation flag")
+    conn.execute("INSERT INTO sim_flags(flag, enabled) VALUES (?,?) ON CONFLICT(flag) DO UPDATE SET enabled=excluded.enabled",
+                 (flag, int(enabled)))
+    audit(conn, "SIMULATION_FLAG", None, None, dict(flag=flag, enabled=enabled))
+
+
+def reset_sim_flags(conn) -> None:
+    conn.execute("UPDATE sim_flags SET enabled = 0")
+    audit(conn, "SIMULATION_RESET", None, None, {})

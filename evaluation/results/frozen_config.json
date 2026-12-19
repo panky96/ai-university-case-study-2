@@ -1,0 +1,12 @@
+{
+  "note": "Configuration frozen before the held-out run. Do not tune on held-out.",
+  "config_sha": {
+    "V1": "95dae54b2c2d",
+    "V2": "125fdce42452"
+  },
+  "selected_thresholds": {
+    "V1": 0.85,
+    "V2": 0.85
+  },
+  "similarity_threshold": 0.75
+}

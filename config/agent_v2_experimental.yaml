@@ -1,0 +1,15 @@
+version: V2_EXPERIMENTAL
+description: "EXPERIMENTAL regression configuration (rollback demo only). V2 with deliberately loosened eligibility: approves on thin evidence and declines on a single indicator. Not for production use; kept to demonstrate measured regression and rollback."
+features:
+  customer_cases: true
+  fraud_memory: true
+  hybrid_similarity: true
+  enhanced_conflict_detection: false
+recommendation:
+  confidence_threshold: 0.30
+  approve_max_risk: 45
+  decline_min_risk: 20
+  decline_min_indicators: 1
+  memory_hold_threshold: 0.75
+similarity: {semantic_weight: 0.60, structured_weight: 0.40, threshold: 0.75, semantic_floor: 0.50}
+prompt_version: "brief-v2"

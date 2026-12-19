@@ -153,7 +153,7 @@ def test_precedents_static_only_max2(mk):
 
 def test_stats_aggregate_only(mk):
     r = mk(scenario="normal").execute("get_fraud_pattern_statistics", {"fraud_category": "card_testing"})
-    assert r.ok and set(r.data) == {"fraud_category", "total_cases", "confirmed_fraud", "confirmed_legitimate"}
+    assert r.ok and set(r.data) == {"fraud_category", "total_cases", "confirmed_fraud", "confirmed_legitimate", "memory_confirmed_fraud"}
 
 
 @pytest.mark.parametrize("flag,tool", [("transaction_tool_failure", "get_transaction_history"),

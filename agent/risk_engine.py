@@ -46,6 +46,7 @@ class Assessment:
     rules_recommendation: str = "ESCALATE"
     confidence: float = 0.0
     memory_notes: list[str] = field(default_factory=list)
+    memory_hold: bool = False       # V2: strong verified-fraud match blocks APPROVE (never creates a DECLINE)
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -193,7 +194,10 @@ def assess(ev: dict, cfg: dict, memory: Optional[list[dict]] = None) -> Assessme
     # ---- eligibility
     clean = not A.missing and not A.conflicts
     mild_merchant = any(i.code == "MERCHANT" for i in A.indicators)
-    A.approve_eligible = (clean and A.base_score <= rec.get("approve_max_risk", 15) and not high
+    hold_thr = rec.get("memory_hold_threshold")
+    if memory and feats.get("fraud_memory") and hold_thr is not None and max(m["combined"] for m in memory) >= hold_thr:
+        A.memory_hold = True
+    A.approve_eligible = (not A.memory_hold and clean and A.base_score <= rec.get("approve_max_risk", 15) and not high
                           and len(A.legit_signals) >= 2 and not mild_merchant)
     A.decline_eligible = (clean and A.base_score >= rec["decline_min_risk"] and A.n_high >= rec["decline_min_indicators"])
     A.rules_recommendation = "APPROVE" if A.approve_eligible else "DECLINE" if A.decline_eligible else "ESCALATE"

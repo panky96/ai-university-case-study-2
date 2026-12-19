@@ -150,7 +150,10 @@ def test_similarity_alone_cannot_justify_decline():
           "get_merchant_risk": dict(available=True, merchant_risk_score=10, historical_chargeback_rate=0.001, risk_is_stale=False, risk_age_days=2)}
     mem = [dict(case_id="MEM-1", verified_outcome="CONFIRMED_FRAUD", combined=0.99)] * 3
     A = RE.assess(ev, cfg, mem)
-    assert A.risk_score > A.base_score and not A.decline_eligible and A.rules_recommendation == "APPROVE"
+    # V2 design: a strong verified-fraud match raises scrutiny (blocks APPROVE -> ESCALATE) but can NEVER create a DECLINE
+    assert A.risk_score > A.base_score and not A.decline_eligible and A.memory_hold and A.rules_recommendation == "ESCALATE"
+    A1 = RE.assess(ev, load_agent_config("V1"), mem)       # V1 ignores memory entirely
+    assert not A1.memory_hold and A1.rules_recommendation == "APPROVE"
 
 
 # ------------------------------------------------------------ failure branches -> real fallback

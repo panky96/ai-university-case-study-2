@@ -70,10 +70,20 @@ TOOLS: dict[str, dict[str, Any]] = {
     "get_fraud_pattern_statistics": dict(
         params=T.StatsParams, handler=T.get_fraud_pattern_statistics, critical=False, sim=None, count_key=None,
         required={"total_cases"},
-        allow={k: None for k in ["fraud_category", "total_cases", "confirmed_fraud", "confirmed_legitimate"]}),
+        allow={k: None for k in ["fraud_category", "total_cases", "confirmed_fraud", "confirmed_legitimate", "memory_confirmed_fraud"]}),
+    "search_similar_fraud_cases": dict(
+        params=T.MemoryParams, handler=None, critical=False, sim="retrieval_outage", count_key="records", feature="fraud_memory",
+        required={"records"},
+        allow={"records": {"case_id", "fraud_category", "verified_outcome", "semantic", "structured", "combined", "matching",
+                           "differing", "policy_refs", "case_summary_untrusted", "confirmed_at"}, "threshold": None}),
 }
-# search_similar_fraud_cases is registered by agent/fraud_memory.py (Phase 4).
 
+def _memory_handler(conn, scope, p, ctx):
+    from agent import fraud_memory
+    return fraud_memory.search_similar_fraud_cases(conn, scope, p, ctx)
+
+
+TOOLS["search_similar_fraud_cases"]["handler"] = _memory_handler
 ID_FIELDS = ("alert_id", "transaction_id", "customer_id", "device_id", "merchant_id")
 MAX_CALLS_PER_INVESTIGATION = 25
 MAX_CALLS_PER_TOOL = 4
@@ -111,7 +121,8 @@ class Gateway:
                  log_path: str | Path | None = None, extra_sim: set[str] | None = None):
         self.scope = scope
         self.settings = settings or load_settings()
-        self.features = (agent_cfg or {}).get("features", {})
+        self.agent_cfg = agent_cfg or {}
+        self.features = self.agent_cfg.get("features", {})
         self.deadline = deadline                      # absolute time.monotonic() value
         self.db = Path(database) if database else db_path()
         self.log_path = Path(log_path) if log_path else ROOT / self.settings["paths"]["logs"] / "tool_calls.jsonl"
@@ -138,6 +149,10 @@ class Gateway:
             self.failures.append(dict(tool=tool, category=res.error_category,
                                       critical=bool(TOOLS.get(tool, {}).get("critical"))))
         return res
+
+    def _tool_data(self) -> dict:
+        """Latest successful data per tool (read-only view for handlers that derive queries from live evidence)."""
+        return {e["tool"]: e["data"] for e in self.evidence.values()}
 
     def tool_names(self) -> list[str]:
         return [n for n, s in TOOLS.items() if self._feature_ok(s)]
@@ -179,7 +194,7 @@ class Gateway:
             return self._reject(tool, "LIMIT_EXCEEDED", f"lookback_days must be 1..{lim['max_lookback_days']}")
         cap = lim["max_history_txns"] if tool == "get_transaction_history" else {
             "get_customer_cases": lim.get("max_customer_cases", 3), "search_fraud_policy": lim["policy_top_k"],
-            "search_case_precedents": lim["precedent_top_k"]}.get(tool)
+            "search_case_precedents": lim["precedent_top_k"], "search_similar_fraud_cases": lim["memory_top_k"]}.get(tool)
         for f in ("limit", "top_k"):
             v = getattr(p, f, None)
             if v is not None and (v < 1 or (cap is not None and v > cap)):
@@ -237,7 +252,8 @@ class Gateway:
                 time.sleep(delay)
             conn = connect(self.db)
             try:
-                ctx = dict(limits=self.settings["limits"], retrieval=self.settings["retrieval"])
+                ctx = dict(limits=self.settings["limits"], retrieval=self.settings["retrieval"], db=str(self.db),
+                           evidence=self._tool_data(), agent_cfg=self.agent_cfg)
                 out = spec["handler"](conn, self.scope, p, ctx)
             finally:
                 conn.close()

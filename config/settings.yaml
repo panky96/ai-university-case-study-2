@@ -27,3 +27,6 @@ paths:
   indexes: data/indexes
   logs: logs
   ground_truth: evaluation/ground_truth.json
+live_feed:               # simulated live ingestion + polling screener (deterministic rules, no LLM)
+  poll_interval_s: 3
+  alert_threshold: 10    # screening score >= this creates a ticket (alert). Score is NOT a fraud probability.

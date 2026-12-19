@@ -87,7 +87,7 @@ def build(db_path: str | Path | None = None, seed: int | None = None) -> dict:
     rng = random.Random(seed)
 
     conn = connect(db_path)
-    for t in ["analyst_decisions", "fraud_memory", "audit_events", "investigations", "alerts", "cases",
+    for t in ["live_events", "analyst_decisions", "fraud_memory", "audit_events", "investigations", "alerts", "cases",
               "transactions", "merchants", "devices", "customers", "version_registry", "sim_flags"]:
         conn.execute(f"DROP TABLE IF EXISTS {t}")
     init_schema(conn)

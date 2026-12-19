@@ -122,12 +122,20 @@ def build_policy_index(embed_model: str | None = None, as_of: str | None = None)
     return idx
 
 
-def build_precedent_index(embed_model: str | None = None) -> VectorIndex:
-    """Static precedents only here; fraud_memory.py adds/rebuilds dynamic records from SQLite."""
+def build_precedent_index(embed_model: str | None = None, db: str | None = None) -> VectorIndex:
+    """Static precedents + (when `db` is given) dynamic verified fraud memory from SQLite, in ONE index.
+    `source` metadata ('static' | 'dynamic') distinguishes them. SQLite stays authoritative: callers
+    must still filter dynamic hits by SQLite verification_status (see fraud_memory)."""
     embed_model = embed_model or model_name()
-    prec = load_precedents()
+    docs, metas = [], []
+    for p in load_precedents():
+        docs.append(p["text"]); metas.append(p)
+    if db:
+        from agent import fraud_memory
+        for m in fraud_memory.indexable_records(db):
+            docs.append(m["text"]); metas.append(m)
     idx = VectorIndex("precedent", embed_model)
-    idx.build([p["text"] for p in prec], prec)
+    idx.build(docs, metas)
     return idx
 
 
@@ -142,10 +150,11 @@ def policy_index() -> VectorIndex:
     return _cache[key]
 
 
-def precedent_index(refresh: bool = False) -> VectorIndex:
-    key = ("precedent", model_name())
+def precedent_index(refresh: bool = False, db: str | None = None) -> VectorIndex:
+    """Per-database cache (a Streamlit/test process may hold several DBs). Invalidated after memory updates."""
+    key = ("precedent", model_name(), str(db) if db else None)
     if refresh or key not in _cache:
-        _cache[key] = build_precedent_index()
+        _cache[key] = build_precedent_index(db=db)
     return _cache[key]
 
 
@@ -160,15 +169,18 @@ def search_policies(query: str, k: int, min_score: float, as_of: str | None = No
     return policy_index().search(query, k, min_score, ok)
 
 
-def search_precedents(query: str, k: int, min_score: float, as_of: str | None = None, source: str = "static") -> list[dict]:
+def search_precedents(query: str, k: int, min_score: float, as_of: str | None = None, source: str = "static",
+                      db: str | None = None) -> list[dict]:
     def ok(m):
         return m.get("source") == source and (as_of is None or m.get("resolved_at", "") < as_of)
-    return precedent_index().search(query, k, min_score, ok)
+    return precedent_index(db=db).search(query, k, min_score, ok)
 
 
-def warm_up() -> None:
+def warm_up(db: str | None = None) -> None:
     """Load the embedding model and build both indexes. Call at app/investigation start, OUTSIDE tool
     timeouts, so the first tool call is not charged the cold-start cost."""
     policy_index()
     precedent_index()
+    if db:
+        precedent_index(db=db)
     encode_queries(["warm up"])

@@ -1,0 +1,377 @@
+{
+  "method": "min total error cost on 15 calibration alerts; plateau of ties -> keep start value if on it, else median",
+  "cost_matrix": {
+    "APPROVE->APPROVE": 0,
+    "APPROVE->DECLINE": 3,
+    "APPROVE->ESCALATE": 1,
+    "DECLINE->DECLINE": 0,
+    "DECLINE->APPROVE": 10,
+    "DECLINE->ESCALATE": 1,
+    "ESCALATE->ESCALATE": 0,
+    "ESCALATE->APPROVE": 6,
+    "ESCALATE->DECLINE": 4
+  },
+  "assumptions": "synthetic business costs, not real",
+  "start_value": 0.85,
+  "versions": {
+    "V1": {
+      "table": [
+        {
+          "threshold": 0.5,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.55,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.6,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.65,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.7,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.75,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.8,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.85,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.9,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.95,
+          "total_cost": 1,
+          "accuracy": 0.9333,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.4,
+          "decisive_rate": 0.6
+        }
+      ],
+      "selected": {
+        "threshold": 0.85,
+        "total_cost": 0,
+        "accuracy": 1.0,
+        "fnr": 0.0,
+        "fpr": 0.0,
+        "escalation_rate": 0.3333,
+        "decisive_rate": 0.6667,
+        "plateau": [
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9
+        ],
+        "reason": "start value lies on the minimum-cost plateau; unchanged"
+      }
+    },
+    "V2": {
+      "table": [
+        {
+          "threshold": 0.5,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.55,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.6,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.65,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.7,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.75,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.8,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.85,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.9,
+          "total_cost": 0,
+          "accuracy": 1.0,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.3333,
+          "decisive_rate": 0.6667
+        },
+        {
+          "threshold": 0.95,
+          "total_cost": 1,
+          "accuracy": 0.9333,
+          "fnr": 0.0,
+          "fpr": 0.0,
+          "escalation_rate": 0.4,
+          "decisive_rate": 0.6
+        }
+      ],
+      "selected": {
+        "threshold": 0.85,
+        "total_cost": 0,
+        "accuracy": 1.0,
+        "fnr": 0.0,
+        "fpr": 0.0,
+        "escalation_rate": 0.3333,
+        "decisive_rate": 0.6667,
+        "plateau": [
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9
+        ],
+        "reason": "start value lies on the minimum-cost plateau; unchanged"
+      }
+    }
+  },
+  "selected_thresholds": {
+    "V1": 0.85,
+    "V2": 0.85
+  },
+  "similarity": {
+    "n_pairs": 290,
+    "n_relevant": 18,
+    "table": [
+      {
+        "threshold": 0.4,
+        "precision": 0.065,
+        "recall": 1.0,
+        "f0_5": 0.08,
+        "tp": 18,
+        "fp": 259,
+        "fn": 0
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.088,
+        "recall": 1.0,
+        "f0_5": 0.107,
+        "tp": 18,
+        "fp": 187,
+        "fn": 0
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.125,
+        "recall": 1.0,
+        "f0_5": 0.152,
+        "tp": 18,
+        "fp": 126,
+        "fn": 0
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.209,
+        "recall": 1.0,
+        "f0_5": 0.249,
+        "tp": 18,
+        "fp": 68,
+        "fn": 0
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.316,
+        "recall": 1.0,
+        "f0_5": 0.366,
+        "tp": 18,
+        "fp": 39,
+        "fn": 0
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.529,
+        "recall": 1.0,
+        "f0_5": 0.584,
+        "tp": 18,
+        "fp": 16,
+        "fn": 0
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.538,
+        "recall": 0.778,
+        "f0_5": 0.574,
+        "tp": 14,
+        "fp": 12,
+        "fn": 4
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.444,
+        "f0_5": 0.8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 10
+      },
+      {
+        "threshold": 0.8,
+        "precision": null,
+        "recall": 0.0,
+        "f0_5": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18
+      },
+      {
+        "threshold": 0.85,
+        "precision": null,
+        "recall": 0.0,
+        "f0_5": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18
+      },
+      {
+        "threshold": 0.9,
+        "precision": null,
+        "recall": 0.0,
+        "f0_5": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18
+      },
+      {
+        "threshold": 0.95,
+        "precision": null,
+        "recall": 0.0,
+        "f0_5": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 18
+      }
+    ],
+    "selected": {
+      "threshold": 0.75,
+      "precision": 1.0,
+      "recall": 0.444,
+      "f0_5": 0.8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 10
+    },
+    "start_value": 0.8,
+    "caveat": "tuned on the same dev/calibration alerts it is scored on (optimistic); small synthetic sample"
+  }
+}

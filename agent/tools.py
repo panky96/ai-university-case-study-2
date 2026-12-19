@@ -45,6 +45,10 @@ class SearchParams(_P):
     top_k: Optional[StrictInt] = None
 
 
+class MemoryParams(_P):
+    top_k: Optional[StrictInt] = None
+
+
 class StatsParams(_P):
     fraud_category: StrictStr = Field(pattern=r"^[a-z_]{3,40}$")
 
@@ -185,7 +189,7 @@ def search_fraud_policy(conn, scope: Scope, p: SearchParams, ctx) -> dict:
 def search_case_precedents(conn, scope: Scope, p: SearchParams, ctx) -> dict:
     lim, rt = ctx["limits"], ctx["retrieval"]
     k = min(p.top_k or lim["precedent_top_k"], lim["precedent_top_k"])
-    res = retrieval.search_precedents(p.query, k, rt["precedent_min_score"], scope.as_of, source="static")
+    res = retrieval.search_precedents(p.query, k, rt["precedent_min_score"], scope.as_of, source="static", db=ctx.get("db"))
     keep = ("case_id", "fraud_category", "verified_outcome", "text", "policy_refs", "resolved_at", "source", "score")
     out = []
     for r in res:
@@ -199,5 +203,9 @@ def get_fraud_pattern_statistics(conn, scope: Scope, p: StatsParams, ctx) -> dic
     rows = conn.execute("SELECT verified_outcome o, COUNT(*) n FROM cases WHERE fraud_category = ? AND resolved_at < ? "
                         "GROUP BY verified_outcome", (p.fraud_category, scope.as_of)).fetchall()
     c = {r["o"]: r["n"] for r in rows}
+    # verified fraud memory counts (aggregate only; ACTIVE = VERIFIED/CORRECTED and indexed)
+    mem = conn.execute("SELECT COUNT(*) n FROM fraud_memory WHERE fraud_category = ? AND verification_status IN "
+                       "('VERIFIED','CORRECTED') AND index_status = 'INDEXED'", (p.fraud_category,)).fetchone()["n"]
     return dict(fraud_category=p.fraud_category, total_cases=sum(c.values()),
-                confirmed_fraud=c.get("CONFIRMED_FRAUD", 0), confirmed_legitimate=c.get("CONFIRMED_LEGITIMATE", 0))
+                confirmed_fraud=c.get("CONFIRMED_FRAUD", 0), confirmed_legitimate=c.get("CONFIRMED_LEGITIMATE", 0),
+                memory_confirmed_fraud=mem)
