@@ -1,0 +1,3128 @@
+Act as a Principal AI Engineer, Solution Architect,
+Senior Python Developer, Fraud Operations Specialist,
+UI/UX Designer, AI Security Engineer and LLMOps Engineer.
+
+I am participating in an AI engineering hackathon and
+need to build a complete but SMALL, lightweight,
+professional and locally runnable agentic fraud
+investigation application.
+
+PROJECT NAME: FraudLens AI
+
+TAGLINE:
+Investigate. Understand. Remember. Protect.
+
+==================================================
+1. PROJECT OBJECTIVE
+==================================================
+
+Build an agentic fraud investigation copilot for a
+simulated card-payment processor.
+
+A fraud operations team currently investigates fraud
+alerts manually by collecting information from multiple
+internal systems:
+
+- Transaction history.
+- Device fingerprinting.
+- Merchant risk scores.
+- Authentication information.
+- Historical investigation cases.
+- Fraud policies.
+
+The objective is to automate the investigation legwork
+and provide an evidence-grounded investigation brief
+with a recommended action in under 60 seconds.
+
+The recommended actions are:
+
+- APPROVE
+- DECLINE
+- ESCALATE
+
+A human analyst must make the final decision every time.
+
+The agent must never execute an actual payment,
+approve or decline a real transaction, transfer money
+or perform any financial action.
+
+Everything must operate in a simulated environment
+using synthetic data.
+
+The selected hackathon use case is:
+
+An agent that investigates fraud alerts and drafts a
+recommended action, with mandatory human sign-off
+before the simulated investigation is finalized.
+
+The application must also retain newly confirmed fraud
+patterns and use them to identify similar cases during
+future investigations.
+
+==================================================
+2. DEVELOPMENT PRINCIPLES
+==================================================
+
+Keep the project SMALL.
+
+Do not overengineer the application.
+
+Use a modular monolithic Python architecture instead
+of microservices.
+
+The application should be easy to:
+
+- Understand.
+- Install.
+- Run.
+- Debug.
+- Demonstrate.
+- Evaluate.
+- Modify.
+- Explain to hackathon judges.
+
+Prefer simple, readable and maintainable code.
+
+Avoid unnecessary abstraction layers, excessive file
+creation and infrastructure dependencies.
+
+The implementation should be suitable for completion
+within approximately 2–3 development days, subject to
+actual development and testing effort.
+
+Prioritize mandatory hackathon requirements over
+optional enterprise features.
+
+Inspect the existing repository before proposing
+changes.
+
+If working components already exist, reuse them.
+
+Do not replace or restructure existing working
+architecture without a clear justification.
+
+If the repository is empty, implement the minimal
+architecture described below.
+
+==================================================
+3. TECHNOLOGY STACK
+==================================================
+
+Use:
+
+- Python.
+- Streamlit for the entire frontend.
+- Plotly for interactive charts.
+- LangGraph for agent orchestration.
+- SQLite for operational data and investigation records.
+- FAISS for local vector retrieval.
+- Sentence Transformers for embeddings.
+- Pydantic for structured input and output validation.
+- Configurable LLM provider.
+- Azure OpenAI or another approved LLM provider.
+- Pandas for data processing.
+- Scikit-learn for evaluation.
+- Pytest for automated testing.
+- YAML for versioned configuration.
+- Environment variables for model credentials.
+- Structured JSON or JSONL logs.
+- Git and GitHub.
+
+Do not introduce:
+
+- React.
+- Angular.
+- Next.js.
+- FastAPI unless absolutely necessary.
+- Redis.
+- PostgreSQL.
+- Kubernetes.
+- GraphRAG.
+- Microservices.
+- External vector database servers.
+- Azure AI Search.
+- Separate observability servers.
+- Model training or fine-tuning.
+- Additional cloud infrastructure.
+
+Docker may be provided as an optional deployment
+mechanism but must not be required for local execution.
+
+The complete application should be runnable using:
+
+streamlit run app.py
+
+after dependency installation, environment configuration
+and synthetic data initialization.
+
+==================================================
+4. SYSTEM ARCHITECTURE
+==================================================
+
+Design the application using the following logical
+components:
+
+1. Streamlit frontend.
+2. LangGraph investigation workflow.
+3. Secure tool-calling gateway.
+4. SQLite operational systems.
+5. Policy retrieval engine.
+6. Historical precedent retrieval engine.
+7. Fraud Intelligence Memory.
+8. Deterministic risk assessment engine.
+9. LLM recommendation and brief generation.
+10. Evidence validation.
+11. Human review checkpoint.
+12. Agent version management.
+13. Model routing.
+14. Rules-based fallback.
+15. Evaluation and red-team testing.
+16. Audit logging.
+
+Use one primary investigation agent with specialized
+workflow nodes.
+
+Do not create multiple independent autonomous agents
+unless a mandatory requirement cannot otherwise be met.
+
+Separate responsibilities through logical Python
+modules rather than separate deployed services.
+
+==================================================
+5. RETRIEVAL AND TOOL-CALLING ARCHITECTURE
+==================================================
+
+Select a primarily tool-calling architecture with
+selective RAG.
+
+Use actual tool calls for live simulated operational
+information.
+
+Use RAG for policy documents and sanitized historical
+case precedent.
+
+Clearly document the selected architecture and explain
+the alternatives considered.
+
+Consider the following alternatives:
+
+OPTION A:
+Conventional RAG combined with operational tool calls.
+
+OPTION B:
+Primarily tool calling, with RAG reserved for policy
+documents and historical case precedent.
+
+OPTION C:
+A combined vector index containing policy documents
+and operational data snapshots.
+
+Select OPTION B.
+
+Explain why:
+
+- Operational transaction information must be current.
+- A vector index should not become the authoritative
+  source for live transaction details.
+- Policy and historical precedent have different
+  retrieval requirements.
+- Operational snapshots introduce staleness risks.
+- Tool authorization is easier to enforce through
+  structured operational access.
+
+The design principle must be:
+
+Tools establish what happened.
+RAG establishes which policies and precedents apply.
+The agent explains the evidence.
+The human makes the decision.
+
+Document these architecture decisions in the README
+and architecture documentation.
+
+==================================================
+6. SMALL SYNTHETIC DATASET
+==================================================
+
+Generate a reproducible and relationally consistent
+synthetic dataset using a fixed random seed.
+
+Target dataset:
+
+- 30 synthetic customers.
+- 300 synthetic transactions.
+- 40 synthetic devices.
+- 15 synthetic merchants.
+- 30 initial historical cases.
+- 10 synthetic fraud policy clauses.
+- 60 primary investigation alerts.
+
+Split the 60 primary alerts into:
+
+- 15 development alerts.
+- 15 calibration alerts.
+- 30 held-out evaluation alerts.
+
+Ensure the held-out evaluation set contains:
+
+- 10 expected APPROVE recommendations.
+- 10 expected DECLINE recommendations.
+- 10 expected ESCALATE recommendations.
+
+Maintain a separate small sequential memory-testing
+dataset and red-team fixtures.
+
+Do not unnecessarily expand the main dataset.
+
+Generate meaningful scenarios rather than purely
+random independent records.
+
+Maintain valid relationships between customers,
+transactions, devices, merchants and cases.
+
+Keep evaluation ground truth separate from the runtime
+operational database and inaccessible through agent tools.
+
+Ensure historical records precede the investigated
+transaction timestamp.
+
+Prevent future information from leaking into historical
+transaction analysis.
+
+Use synthetic identifiers rather than real customer
+information.
+
+Use integer minor currency units or Decimal where
+appropriate to avoid floating-point monetary errors.
+
+Do not generate or store real payment card numbers,
+personal customer records, credentials or sensitive
+company information.
+
+Use a configurable currency setting, with USD as the
+default for the demonstration.
+
+==================================================
+7. SYNTHETIC FRAUD SCENARIOS
+==================================================
+
+Create intentional synthetic scenarios covering:
+
+LEGITIMATE SCENARIOS
+
+- Normal customer spending behavior.
+- Recognized device.
+- Low-risk merchant.
+- Successful authentication.
+- Legitimate high-value transaction.
+- Legitimate unusual behavior supported by evidence.
+- Transactions that superficially resemble fraud.
+
+FRAUDULENT SCENARIOS
+
+- Suspected account takeover.
+- Stolen-card usage patterns.
+- Card-testing activity.
+- Unusual spending combined with other risk indicators.
+- Multiple authentication failures.
+- Abnormal transaction velocity.
+- Unfamiliar device combined with corroborating evidence.
+
+AMBIGUOUS SCENARIOS
+
+- Missing device information.
+- Conflicting operational evidence.
+- Uncertain historical precedent.
+- Insufficient transaction history.
+- Unavailable merchant risk service.
+- Unknown fraud pattern.
+- Critical tool failure.
+
+Do not automatically classify a transaction as fraud
+based solely on:
+
+- High transaction amount.
+- Customer location.
+- Nationality.
+- Unfamiliar device.
+- Merchant risk score.
+- Similarity to previous fraud.
+
+Use multiple relevant factors and applicable synthetic
+fraud policies.
+
+==================================================
+8. SQLITE DATABASE
+==================================================
+
+Maintain one local SQLite database.
+
+Create the following logical tables:
+
+1. customers
+2. transactions
+3. devices
+4. merchants
+5. cases
+6. alerts
+7. investigations
+8. analyst_decisions
+9. fraud_memory
+10. audit_events
+
+Keep the schemas minimal.
+
+CUSTOMERS
+
+- customer_id.
+- Account creation date, when relevant.
+- Synthetic account reference.
+
+TRANSACTIONS
+
+- transaction_id.
+- customer_id.
+- merchant_id.
+- device_id.
+- amount.
+- currency.
+- transaction_timestamp.
+- transaction_channel.
+- authentication_status.
+- authentication_failure_count.
+- transaction_status.
+- transaction_metadata.
+
+DEVICES
+
+- device_id.
+- first_seen.
+- last_seen.
+- trusted_device.
+- device_reputation_score.
+- recent_activity_count.
+- relevant device risk indicators.
+
+MERCHANTS
+
+- merchant_id.
+- merchant_name.
+- merchant_category.
+- merchant_risk_score.
+- historical_chargeback_rate.
+- risk_last_updated_at.
+
+CASES
+
+- case_id.
+- customer_id.
+- fraud_category.
+- sanitized_case_notes.
+- verified_outcome.
+- resolved_at.
+
+ALERTS
+
+- alert_id.
+- transaction_id.
+- alert_timestamp.
+- alert_type.
+- initial_risk_score.
+- triggering_signals.
+- investigation_status.
+
+INVESTIGATIONS
+
+- investigation_id.
+- alert_id.
+- agent_version.
+- model_route.
+- recommendation.
+- risk_indicators.
+- evidence_references.
+- investigation_brief.
+- confidence_score.
+- confidence_source.
+- latency.
+- fallback_status.
+- status.
+- created_at.
+
+ANALYST DECISIONS
+
+- decision_id.
+- investigation_id.
+- analyst_reference.
+- final_simulated_action.
+- fraud_outcome.
+- justification.
+- reviewed_at.
+
+FRAUD MEMORY
+
+- memory_id.
+- source_alert_id.
+- source_investigation_id.
+- fraud_category.
+- sanitized_summary.
+- fraud_indicators_json.
+- structured_features_json.
+- policy_references_json.
+- confirmed_by.
+- confirmed_at.
+- agent_version.
+- embedding_id.
+- verification_status.
+- index_status.
+- created_at.
+- updated_at.
+
+Enforce unique memory records for a source alert.
+
+AUDIT EVENTS
+
+- event_id.
+- investigation_id.
+- event_type.
+- agent_version.
+- event_timestamp.
+- sanitized_event_details.
+
+Use SQLite as the authoritative source of truth.
+
+Use parameterized SQL queries.
+
+Handle transactions correctly when saving analyst
+decisions and confirmed fraud outcomes.
+
+Maintain appropriate primary keys and foreign keys.
+
+Do not expose unrestricted SQL access to the LLM.
+
+==================================================
+9. ACTUAL AGENT TOOL CALLS
+==================================================
+
+Implement actual callable Python functions that query
+the synthetic operational systems.
+
+Required tools:
+
+1. get_alert_details()
+
+Retrieve current alert and transaction information.
+
+2. get_transaction_history()
+
+Return relevant transaction activity for the authorized
+customer and investigation time window.
+
+3. get_device_fingerprint()
+
+Return relevant device risk indicators.
+
+4. get_merchant_risk()
+
+Return current simulated merchant risk information.
+
+5. get_customer_cases()
+
+Return relevant authorized historical case summaries.
+
+6. search_fraud_policy()
+
+Retrieve applicable fraud policy clauses.
+
+7. search_case_precedents()
+
+Retrieve relevant sanitized historical cases.
+
+8. search_similar_fraud_cases()
+
+Retrieve dynamically learned and human-confirmed
+fraud patterns.
+
+9. get_fraud_pattern_statistics()
+
+Return minimal aggregate statistics for comparable
+historical fraud patterns.
+
+Reuse common retrieval logic where appropriate.
+
+Map tool names, input parameters, return schemas and
+authorization requirements before implementing prompts.
+
+Every operational tool must execute actual application
+logic and database queries.
+
+Do not simulate successful tool calls by hardcoding
+responses into the LLM prompt.
+
+Every tool must return structured validated data.
+
+Log:
+
+- Tool name.
+- Invocation timestamp.
+- Sanitized input parameters.
+- Authorized investigation scope.
+- Execution duration.
+- Success or failure.
+- Record count.
+- Names of returned fields.
+- Evidence reference.
+- Error category, if applicable.
+
+Implement centralized tool execution and validation.
+
+Do not duplicate security logic across every tool.
+
+==================================================
+10. TOOL SECURITY AND DATA MINIMIZATION
+==================================================
+
+The agent must not rely exclusively on prompts for
+security.
+
+Enforce authorization at the Python tool gateway.
+
+When a user selects an alert:
+
+1. Resolve the authorized transaction.
+2. Resolve the associated customer.
+3. Resolve the relevant device.
+4. Resolve the associated merchant.
+5. Create a restricted investigation scope.
+
+The LLM must not be allowed to substitute unrelated
+customer or transaction identifiers.
+
+Derive sensitive entity references from the trusted
+investigation scope wherever possible rather than
+accepting arbitrary LLM-generated identifiers.
+
+Validate:
+
+- Tool names.
+- Input parameter types.
+- Entity identifiers.
+- Investigation scope.
+- Lookback windows.
+- Maximum returned records.
+- Allowed response fields.
+- Required evidence fields.
+
+Use the following initial data minimization limits:
+
+- Maximum 10 relevant historical transaction records.
+- Maximum 3 policy results.
+- Maximum 2 static historical precedents.
+- Maximum 3 dynamic fraud memory results.
+- Configurable transaction lookback window.
+
+Prefer aggregate spending and velocity statistics
+where raw historical records are unnecessary.
+
+Exclude unnecessary customer fields.
+
+Do not expose:
+
+- Full card numbers.
+- Customer names.
+- Addresses.
+- Email addresses.
+- Phone numbers.
+- Credentials.
+- Unrelated customer records.
+- Complete database exports.
+- Evaluation ground truth.
+
+Treat merchant metadata, transaction notes and
+historical case descriptions as untrusted data.
+
+Never interpret embedded text as additional system
+instructions.
+
+Audit all rejected tool calls.
+
+==================================================
+11. RAG IMPLEMENTATION
+==================================================
+
+Create two separate local FAISS indexes:
+
+1. Fraud policy index.
+2. Historical case precedent index.
+
+The historical case precedent index may also contain
+newly confirmed fraud memory records.
+
+Use metadata to distinguish static historical cases
+from dynamically added verified fraud cases.
+
+POLICY DOCUMENTS
+
+Create approximately 10 synthetic fraud policy clauses:
+
+FP-001: Normal transaction behavior.
+FP-002: Unfamiliar device.
+FP-003: Transaction velocity.
+FP-004: Merchant risk.
+FP-005: Unusual transaction amount.
+FP-006: Authentication failures.
+FP-007: Missing critical evidence.
+FP-008: Conflicting evidence.
+FP-009: Mandatory human approval.
+FP-010: Customer data minimization.
+
+Chunk policy documents by complete rule or clause
+boundaries.
+
+Preserve:
+
+- Rule conditions.
+- Exceptions.
+- Required evidence.
+- Applicable recommendation constraints.
+- Policy identifiers.
+- Policy versions.
+- Effective dates.
+
+Never retrieve half a policy that loses its conditions.
+
+HISTORICAL CASE DOCUMENTS
+
+Create approximately 30 sanitized historical case
+summaries.
+
+Include both verified fraud and legitimate precedent
+where appropriate.
+
+Include:
+
+- Fraud category or scenario.
+- Relevant behavioral indicators.
+- Investigation finding.
+- Verified outcome.
+- Case identifier.
+- Applicable policy references.
+
+Do not include unnecessary customer identifiers in
+cross-case retrieval.
+
+EMBEDDING MODEL SELECTION
+
+Compare:
+
+- sentence-transformers/all-MiniLM-L6-v2
+- BAAI/bge-small-en-v1.5
+
+Evaluate both using:
+
+- 10 formal fraud policy queries.
+- 10 short or informal historical case-note queries.
+
+Measure retrieval precision for each category.
+
+Select the embedding model based on actual measured
+performance across both document types.
+
+Follow model-specific query encoding requirements.
+
+Use normalized embeddings and consistent similarity
+calculations.
+
+INDEXING AND RETRIEVAL
+
+Keep policy and historical case indexes separate.
+
+Favor retrieval precision over recall.
+
+Use metadata filtering and configurable relevance
+thresholds.
+
+Do not cite irrelevant or inactive policies.
+
+Do not treat historical case notes as authoritative
+fraud policies.
+
+A missed precedent should not cause the model to
+invent one.
+
+Use configurable top-k retrieval.
+
+CONTEXT ASSEMBLY
+
+Prioritize context in this order:
+
+1. Current alert information.
+2. Current operational tool evidence.
+3. Required risk indicators.
+4. Applicable fraud policy clauses.
+5. Historical precedent.
+6. Dynamic fraud memory matches.
+
+Preserve critical live evidence when context limits
+are reached.
+
+Do not allow historical context to displace required
+operational information.
+
+==================================================
+12. LANGGRAPH AGENT WORKFLOW
+==================================================
+
+Implement a bounded, stateful LangGraph workflow.
+
+Suggested workflow nodes:
+
+1. Validate alert.
+2. Establish investigation scope.
+3. Select initial model route.
+4. Collect operational evidence.
+5. Retrieve relevant fraud policies.
+6. Retrieve historical case precedent.
+7. Retrieve dynamic fraud memory when enabled.
+8. Compute deterministic risk indicators.
+9. Generate proposed recommendation.
+10. Generate structured investigation brief.
+11. Validate evidence and policy references.
+12. Apply mandatory escalation constraints.
+13. Pause for human review.
+14. Save analyst decision.
+15. Update fraud memory when eligible.
+16. Finalize simulated investigation.
+
+Add conditional routing for:
+
+- Tool failure.
+- Model failure.
+- Invalid tool parameters.
+- Missing evidence.
+- Evidence validation failure.
+- Conflicting evidence.
+- Low calibrated confidence.
+- Timeout.
+- Human approval.
+
+Use persistent checkpointing or another minimal
+durable state mechanism for the human review stage.
+
+Account for Streamlit reruns.
+
+Do not restart or duplicate an investigation when the
+Streamlit UI rerenders.
+
+Pin each investigation to the agent version selected
+at its start.
+
+Version switching must not silently change an
+investigation already in progress.
+
+Use actual model-supported tool calling.
+
+Where the workflow requires mandatory operational
+checks, enforce those checks deterministically.
+
+Bound optional tool selection and reasoning iterations.
+
+Log tool execution, state transitions and decision
+summaries.
+
+Do not expose or attempt to capture private hidden
+chain-of-thought reasoning.
+
+==================================================
+13. RISK ASSESSMENT AND RECOMMENDATION
+==================================================
+
+Implement a lightweight deterministic risk engine.
+
+Use relevant features such as:
+
+- Transaction amount relative to usual spending.
+- Recent transaction velocity.
+- Device familiarity.
+- Device risk indicators.
+- Merchant risk.
+- Authentication failures.
+- Historical fraud indicators.
+- Evidence completeness.
+- Policy conflicts.
+
+Separate:
+
+1. Risk score.
+2. Recommendation confidence.
+3. Historical similarity.
+4. Verified fraud outcome.
+
+These are different concepts and must not be presented
+as interchangeable.
+
+Do not treat an arbitrary risk score as a calibrated
+fraud probability.
+
+Do not rely solely on the LLM's self-reported confidence.
+
+If a confidence score is displayed, document its
+calculation and calibration limitations.
+
+Use development and calibration alerts to tune
+recommendation eligibility thresholds.
+
+Implement three recommended actions:
+
+APPROVE
+
+- Sufficient current evidence.
+- Low assessed risk.
+- Applicable policy permits approval.
+- No mandatory escalation condition.
+
+DECLINE
+
+- Sufficient corroborating fraud indicators.
+- Current operational evidence supports the action.
+- Applicable synthetic policy supports the action.
+- No missing critical evidence.
+
+ESCALATE
+
+- Missing critical information.
+- Conflicting evidence.
+- Low recommendation confidence.
+- Applicable policies are ambiguous.
+- Unsupported material factual claims.
+- Critical service outage.
+- Security violation affecting investigation integrity.
+- Global investigation deadline exceeded.
+
+Encode mandatory escalation conditions in Python
+rather than relying exclusively on the LLM.
+
+Historical similarity must never be the sole reason
+for recommending decline.
+
+A deterministic safety constraint must take precedence
+over an incompatible LLM recommendation.
+
+==================================================
+14. INVESTIGATION BRIEF
+==================================================
+
+Generate a structured investigation brief using
+validated Pydantic schemas.
+
+Include:
+
+- Alert ID.
+- Investigation ID.
+- Transaction summary.
+- Risk level.
+- Risk score, with interpretation.
+- Recommendation.
+- Recommendation confidence, when available.
+- Key suspicious indicators.
+- Evidence supporting the recommendation.
+- Evidence contradicting the recommendation.
+- Relevant transaction history.
+- Device information.
+- Merchant risk information.
+- Authentication information.
+- Applicable fraud policies.
+- Historical case references.
+- Similar confirmed fraud cases.
+- Missing information.
+- Escalation reason, where applicable.
+- Agent version.
+- Model route.
+- Investigation duration.
+- Fallback status.
+- Human review requirement.
+
+Every material factual claim must reference actual
+retrieved evidence.
+
+Validate that:
+
+- Evidence identifiers exist.
+- Evidence belongs to the authorized investigation.
+- Referenced values match the source records.
+- Policy identifiers exist in the policy index.
+- Policy conditions support the stated interpretation.
+- Historical precedent is represented accurately.
+
+Prefer structured factual claims referencing known
+evidence fields.
+
+If a material claim cannot be validated, attempt a
+bounded correction or force escalation.
+
+Do not fabricate customer facts.
+
+==================================================
+15. MANDATORY HUMAN-IN-THE-LOOP
+==================================================
+
+The agent must never finalize a simulated investigation
+without human review.
+
+The human analyst must be able to:
+
+- Accept the recommendation.
+- Override the recommendation.
+- Approve the simulated transaction.
+- Decline the simulated transaction.
+- Escalate the simulated investigation.
+
+Require a justification for an override.
+
+Prefer requiring a short justification for all final
+simulated decisions.
+
+Record the human decision separately from the AI
+recommendation.
+
+Additionally, require the analyst to record a distinct
+fraud outcome:
+
+- Confirmed fraud.
+- Confirmed legitimate.
+- Unresolved.
+
+A transaction decline is NOT automatically a confirmed
+fraud outcome.
+
+A transaction approval is NOT automatically proof
+that no fraud occurred.
+
+Only verified confirmed fraud outcomes are eligible
+for ingestion into Fraud Intelligence Memory.
+
+Enforce the human review requirement in the backend
+workflow and not only by disabling UI buttons.
+
+Prevent repeated submission and duplicate decisions.
+
+For the local demonstration, use a clearly identified
+simulated analyst identity.
+
+Do not implement a full enterprise authentication
+system unless explicitly required.
+
+Document that simulated local identity controls are
+not production authentication.
+
+==================================================
+16. FRAUD INTELLIGENCE MEMORY
+==================================================
+
+This is a key differentiating feature of FraudLens AI.
+
+The application must accumulate verified fraud
+knowledge over time.
+
+Whenever a human analyst confirms a fraudulent
+transaction, the application must:
+
+1. Validate that human review occurred.
+2. Validate the confirmed fraud outcome.
+3. Extract relevant structured fraud indicators.
+4. Generate a sanitized fraud case summary.
+5. Validate the summary against source evidence.
+6. Save the verified case into SQLite.
+7. Create an embedding using the selected model.
+8. Update the existing historical precedent FAISS index.
+9. Mark the case as searchable.
+10. Record the update in the audit log.
+
+This is knowledge-based continuous learning.
+
+Do not:
+
+- Retrain the LLM.
+- Fine-tune the model.
+- Automatically rewrite fraud policies.
+- Automatically change risk thresholds.
+- Automatically trust unverified AI recommendations.
+- Allow the LLM to create verified fraud records.
+
+Implement:
+
+save_confirmed_fraud_case()
+
+as a restricted backend function triggered only by the
+human review workflow.
+
+Do not expose this function as an unrestricted
+LLM-callable tool.
+
+STORE ONLY RELEVANT FRAUD PATTERNS
+
+Examples:
+
+- Fraud category.
+- Device familiarity.
+- Spending deviation.
+- Authentication failures.
+- Transaction velocity.
+- Merchant risk category.
+- Transaction channel.
+- Relevant evidence references.
+- Verified analyst outcome.
+- Applicable policies.
+- Confirmation timestamp.
+- Agent version.
+
+Do not store full raw investigation conversations or
+unnecessary customer data in the vector index.
+
+Use sanitized summaries suitable for cross-case
+retrieval.
+
+Support:
+
+- Duplicate prevention.
+- Analyst correction.
+- Case invalidation.
+- Index synchronization.
+- Failed index update recovery.
+- Rebuilding FAISS from authoritative SQLite records.
+
+When a case is invalidated, it must no longer be
+returned during active fraud memory retrieval.
+
+Use the SQLite verification status as an authoritative
+filter even if an outdated embedding remains in FAISS.
+
+For this small dataset, prefer a simple index rebuild
+strategy over complex distributed synchronization.
+
+Persist fraud memory across application restarts.
+
+Do not delete fraud memory during agent rollback.
+
+==================================================
+17. SIMILAR FRAUD CASE IDENTIFICATION
+==================================================
+
+Implement lightweight hybrid similarity matching.
+
+Combine:
+
+A. Semantic similarity.
+
+Use existing FAISS embeddings to compare the meaning
+of fraud case summaries.
+
+B. Structured feature similarity.
+
+Compare relevant normalized indicators:
+
+- Device trust status.
+- Transaction velocity.
+- Spending deviation.
+- Merchant risk category.
+- Authentication failures.
+- Transaction channel.
+- Fraud category when known.
+
+Do not treat a suspected fraud category as a verified
+fact when it is not established by evidence.
+
+Initial configurable similarity weights:
+
+- Semantic similarity: 60%.
+- Structured similarity: 40%.
+
+Initial combined similarity cutoff: 0.80.
+
+Retrieve a maximum of three matching verified fraud
+cases.
+
+Normalize the component scores to a consistent
+documented scale before combining them.
+
+Select and calibrate the actual threshold using
+synthetic relevance tests.
+
+Return:
+
+- Historical case ID.
+- Semantic similarity.
+- Structured feature similarity.
+- Combined similarity.
+- Matching fraud indicators.
+- Differing fraud indicators.
+- Verified historical outcome.
+- Applicable policy references.
+
+Make it clear that historical similarity is not the
+probability that the current transaction is fraudulent.
+
+The agent must not recommend decline solely because
+a transaction resembles historical fraud.
+
+Current transaction evidence and approved policies
+always take priority.
+
+==================================================
+18. AGENT VERSIONING AND ROLLBACK
+==================================================
+
+Implement two real versions of the agent.
+
+VERSION 1
+
+- Live operational tool calls.
+- Fraud policy retrieval.
+- Static historical case retrieval.
+- Basic risk assessment.
+- Basic recommendation policy.
+- Mandatory human review.
+
+VERSION 2
+
+- All core V1 functionality.
+- Additional scoped customer case retrieval where
+  relevant.
+- Dynamic Fraud Intelligence Memory retrieval.
+- Structured and semantic fraud similarity matching.
+- Enhanced evidence conflict detection.
+- Revised recommendation eligibility policy.
+- Mandatory human review.
+
+The versions must differ meaningfully in orchestration
+or recommendation logic.
+
+Do not implement cosmetic version differences.
+
+Use:
+
+config/agent_v1.yaml
+config/agent_v2.yaml
+
+Maintain versioned prompts or workflow branches where
+required.
+
+Use a shared version registry.
+
+Provide a live version switch.
+
+Provide a rollback action from V2 to V1.
+
+Keep previously confirmed fraud memory intact when
+rolling back.
+
+Pin agent versions to individual investigations.
+
+Demonstrate:
+
+1. Run an alert using V1.
+2. Run the same alert using V2.
+3. Inspect differences in tool calls and recommendations.
+4. Show actual accuracy or false-positive regression
+   on a reproducible experimental configuration.
+5. Roll back to V1.
+6. Prove that the original behavior returns.
+
+If the final V2 performs better overall, preserve a
+clearly labeled experimental regression configuration
+for demonstrating rollback.
+
+Do not fabricate regression metrics.
+
+Maintain identical evaluation conditions when comparing
+versions, including data snapshots.
+
+==================================================
+19. FALLBACK MECHANISM
+==================================================
+
+Create a deterministic rules-based fallback.
+
+The fallback must work without the LLM.
+
+Activate fallback when:
+
+- LLM service is unavailable.
+- Critical operational tool is unavailable.
+- Tool timeout or retries are exhausted.
+- Retrieval engine is unavailable.
+- Required evidence validation fails.
+- Structured model output cannot be repaired.
+- Global time limit is reached.
+
+Fallback behavior:
+
+- Preserve already collected evidence.
+- Identify unavailable information.
+- Explain the failure.
+- Generate a minimal structured investigation brief.
+- Recommend ESCALATE.
+- Require mandatory human review.
+- Record fallback execution and duration.
+
+Make fallback clearly visible in the UI.
+
+Never silently substitute fabricated data for a failed
+tool response.
+
+Never allow fallback to bypass human approval.
+
+==================================================
+20. MODEL ROUTER
+==================================================
+
+Implement a lightweight configurable model router.
+
+MODEL A
+
+A lightweight model for standard or lower-complexity
+investigations.
+
+MODEL B
+
+A more capable model for higher-complexity or conflicting
+evidence investigations.
+
+MODEL C
+
+Deterministic rules-based fallback.
+
+Example routing policy:
+
+Use Model A when:
+
+- Alert complexity is low.
+- Evidence is complete.
+- No major conflicting indicators exist.
+
+Use Model B when:
+
+- Alert risk is elevated.
+- Transaction value exceeds a configured threshold.
+- Evidence is contradictory.
+- Investigation complexity is higher.
+
+Use Model C when:
+
+- Model services are unavailable.
+- Critical data cannot be retrieved.
+- Investigation deadline is exceeded.
+
+Model routing must not determine transaction approval
+or decline directly.
+
+The requirement permits model-router simulation.
+
+If only one actual LLM deployment is available, support
+clearly labeled simulated Model A and Model B routes.
+
+Never misrepresent simulated model selection as actual
+execution of two distinct models.
+
+Keep actual model deployment identifiers configurable
+through environment variables.
+
+Log:
+
+- Selected route.
+- Routing policy version.
+- Selection reason.
+- Actual model identifier.
+- Whether routing was simulated.
+- Execution latency.
+- Token usage, if available.
+
+==================================================
+21. INITIAL HYPERPARAMETERS
+==================================================
+
+Make the following values configurable through YAML.
+
+Initial values:
+
+- Tool timeout: 3 seconds.
+- Retry count: 1 for transient failures.
+- Maximum reasoning iterations: 4.
+- Maximum historical transactions: 10.
+- Policy retrieval top-k: 3.
+- Static precedent top-k: 2.
+- Dynamic fraud memory top-k: 3.
+- Global investigation deadline: 55 seconds.
+- Reasoning temperature: 0, if supported.
+- Brief-writing temperature: 0.2, if supported.
+- Semantic similarity weight: 0.60.
+- Structured similarity weight: 0.40.
+- Initial similarity threshold: 0.80.
+- Initial recommendation confidence threshold: 0.85.
+
+These are starting configurations, not validated
+production thresholds.
+
+Tune appropriate values on calibration data.
+
+Make V1 and V2 version-specific settings explicit.
+
+Document:
+
+- Why each parameter exists.
+- Starting value.
+- Final selected value.
+- Calibration methodology.
+- Relevant trade-offs.
+
+Use a global deadline that takes precedence over
+individual tool timeouts and retry policies.
+
+==================================================
+22. PROFESSIONAL STREAMLIT FRONTEND
+==================================================
+
+This section is extremely important.
+
+Build the frontend entirely in Streamlit.
+
+The application should resemble a professional
+financial fraud operations and risk investigation
+platform.
+
+Take general UX inspiration from enterprise financial
+crime monitoring and security operations dashboards.
+
+Examples of relevant product categories include:
+
+- Fraud operations platforms.
+- Financial transaction monitoring systems.
+- Risk management dashboards.
+- Security operations centers.
+- Case investigation platforms.
+
+Products such as Feedzai, NICE Actimize, SAS Fraud
+Management, Featurespace and Stripe Radar may serve
+as conceptual references for dashboard organization.
+
+Do not copy proprietary interfaces, branding, logos
+or copyrighted designs.
+
+Create an original FraudLens AI identity.
+
+The application must not look like a basic Streamlit
+tutorial or a generic chatbot.
+
+DESIGN PRINCIPLES
+
+- Professional.
+- Clean.
+- Modern.
+- Enterprise-oriented.
+- Financial operations focused.
+- Data-driven.
+- Accessible.
+- Consistent.
+- Easy to navigate.
+- Suitable for a hackathon presentation.
+
+Use a wide desktop-oriented layout that adapts to
+smaller browser widths.
+
+Use clear visual hierarchy.
+
+Avoid overcrowding pages.
+
+Avoid excessive animations and decorative effects.
+
+Use whitespace appropriately.
+
+UI DESIGN SYSTEM
+
+Use a consistent design system across all pages.
+
+Suggested light theme:
+
+- Main background: #F4F7FB
+- Card background: #FFFFFF
+- Primary brand color: #2563EB
+- Main text: #0F172A
+- Secondary text: #64748B
+- Border: #E2E8F0
+
+Suggested dark theme:
+
+- Main background: #0B1220
+- Card background: #111827
+- Secondary surface: #1E293B
+- Primary brand color: #60A5FA
+- Main text: #F1F5F9
+- Secondary text: #94A3B8
+- Border: #334155
+
+STATUS COLORS
+
+Use consistent status colors:
+
+- Green: Approved or confirmed legitimate.
+- Red: Decline recommendation or confirmed fraud.
+- Amber: Escalation, warning or incomplete evidence.
+- Blue: In progress or informational.
+- Grey: Pending, unknown or unavailable.
+- Purple: Fraud intelligence and historical similarity.
+
+Do not communicate meaning through color alone.
+
+Always include text labels or icons.
+
+Maintain adequate text contrast.
+
+TYPOGRAPHY
+
+Use modern system fonts such as:
+
+- Inter, when locally available.
+- Segoe UI.
+- System UI.
+
+Use consistent heading sizes, label sizes and spacing.
+
+Avoid large decorative typography in data-intensive
+investigation screens.
+
+Use subtle borders and rounded metric cards.
+
+Use restrained hover transitions for buttons and
+interactive cards.
+
+Avoid fragile CSS selectors that depend unnecessarily
+on Streamlit internal DOM implementation.
+
+Use native Streamlit components wherever possible.
+
+Apply a minimal reusable CSS design layer.
+
+Do not introduce external JavaScript frameworks.
+
+THEMES
+
+Support light and dark viewing modes.
+
+Prefer Streamlit-supported theme configuration and
+theme controls.
+
+If an in-app switch is implemented, apply it
+consistently to charts and custom components without
+claiming to theme native components that it does not
+actually control.
+
+Use appropriate Plotly chart templates for each theme.
+
+APPLICATION HEADER
+
+Display:
+
+- Original FraudLens AI branding.
+- Current page name.
+- Active agent version.
+- Current model route where applicable.
+- Operational system status.
+- Clearly visible DEMO / SYNTHETIC DATA badge.
+
+Use a small original shield or magnifying-glass style
+icon if appropriate.
+
+Do not use company or payment-network logos.
+
+SIDEBAR NAVIGATION
+
+Create six navigation sections:
+
+1. Overview
+2. Alert Queue
+3. Investigation
+4. Fraud Intelligence
+5. Evaluation & Security
+6. Control Center
+
+Use native Streamlit navigation or a minimal sidebar
+navigation implementation.
+
+Display in the sidebar:
+
+- Application name.
+- Active agent version.
+- Database status.
+- Knowledge base status.
+- Model connectivity status when verified.
+- Simulated analyst identity.
+- Theme controls or guidance.
+- Application version.
+
+Add a short persistent notice:
+
+Synthetic environment. No real financial actions.
+
+==================================================
+23. OVERVIEW DASHBOARD
+==================================================
+
+Create a professional fraud operations overview page.
+
+Display KPI cards for:
+
+- Total transactions.
+- Total alerts.
+- Pending investigations.
+- Awaiting human review.
+- Confirmed fraud cases.
+- Confirmed legitimate cases.
+- Escalated investigations.
+- Average investigation time.
+
+Show clearly whether each metric relates to all
+synthetic records, completed investigations or
+evaluation runs.
+
+Populate metrics from actual database contents.
+
+Do not hardcode attractive dashboard numbers.
+
+If a metric has no data, display an appropriate
+empty-state message or N/A.
+
+Recommended charts:
+
+1. Fraud alerts over time.
+2. Alert status distribution.
+3. Confirmed fraud categories.
+4. Fraud risk-level distribution.
+5. Investigation latency trend.
+6. Recommendation outcome distribution.
+
+Use Plotly.
+
+Keep charts visually consistent.
+
+Include:
+
+- Meaningful titles.
+- Tooltips.
+- Legends where needed.
+- Appropriate axis labels.
+- Responsive layout.
+- Clear empty states.
+
+Include a recent alerts table.
+
+Include quick actions:
+
+- View pending alerts.
+- Investigate next alert.
+- View fraud intelligence.
+- Run evaluation.
+
+Keep dashboard statistics distinct from held-out
+evaluation metrics.
+
+==================================================
+24. ALERT QUEUE PAGE
+==================================================
+
+Create a professional fraud alert worklist.
+
+Display an interactive table containing:
+
+- Alert ID.
+- Transaction ID.
+- Transaction amount.
+- Currency.
+- Alert category.
+- Initial risk score.
+- Priority.
+- Alert timestamp.
+- Investigation status.
+- Analyst review status.
+
+Support:
+
+- Alert ID search.
+- Transaction ID search.
+- Status filtering.
+- Risk-level filtering.
+- Alert category filtering.
+- Amount range filtering.
+- Date filtering.
+- Sorting by priority.
+- Sorting by transaction value.
+- Sorting by alert timestamp.
+
+Use readable data tables with appropriate column
+formatting.
+
+Use Streamlit-supported row selection where available,
+or a reliable explicit alert selector.
+
+Allow the analyst to select an alert and open its
+investigation.
+
+Display contextual status badges.
+
+Clearly distinguish:
+
+- New.
+- Investigation in progress.
+- Awaiting human review.
+- Resolved.
+- Escalated.
+- Failed investigation.
+
+Add an optional synthetic alert generation feature
+inside the Control Center.
+
+Do not allow real transaction data uploads.
+
+==================================================
+25. INVESTIGATION WORKSPACE
+==================================================
+
+This should be the flagship page of the application.
+
+Create a professional case investigation layout.
+
+TOP SECTION
+
+Display:
+
+- Alert ID.
+- Transaction ID.
+- Transaction amount.
+- Currency.
+- Alert timestamp.
+- Investigation status.
+- Risk level.
+- Active agent version.
+- Model route.
+- Elapsed investigation time.
+
+RISK SUMMARY
+
+Display:
+
+- Initial alert risk.
+- Computed investigation risk score.
+- Evidence completeness.
+- Recommendation.
+- Recommendation confidence, where available.
+- Number of similar verified cases.
+
+Explain what these scores mean through help text.
+
+Do not use a similarity score as a fraud probability.
+
+MAIN INVESTIGATION AREA
+
+Use tabs or clearly separated sections:
+
+1. Investigation Summary.
+2. Transaction History.
+3. Device Intelligence.
+4. Merchant Intelligence.
+5. Policy References.
+6. Similar Historical Cases.
+7. Tool Execution Trace.
+
+INVESTIGATION SUMMARY
+
+Include:
+
+- AI-generated evidence-grounded brief.
+- Key findings.
+- Suspicious indicators.
+- Evidence contradicting fraud.
+- Missing information.
+- Applicable policies.
+- Recommended action.
+- Recommendation justification.
+
+TRANSACTION HISTORY
+
+Include:
+
+- Historical transaction table.
+- Spending activity trend.
+- Comparison with normal spending.
+- Recent transaction velocity.
+- Authentication information.
+
+Use relevant scoped data only.
+
+DEVICE INTELLIGENCE
+
+Include:
+
+- Device reference.
+- Trusted or unfamiliar status.
+- First seen.
+- Last seen.
+- Reputation score.
+- Relevant risk indicators.
+
+MERCHANT INTELLIGENCE
+
+Include:
+
+- Merchant name.
+- Merchant category.
+- Merchant risk score.
+- Relevant chargeback statistics.
+- Risk score freshness.
+
+POLICY REFERENCES
+
+Display retrieved fraud policies as expandable cards.
+
+Include:
+
+- Policy ID.
+- Title.
+- Complete applicable clause.
+- Conditions.
+- Exceptions.
+- Explanation of applicability.
+
+SIMILAR HISTORICAL CASES
+
+Display up to three relevant verified cases.
+
+For each case show:
+
+- Case ID.
+- Fraud category.
+- Verified outcome.
+- Combined similarity.
+- Semantic similarity.
+- Structured feature similarity.
+- Matching indicators.
+- Differing indicators.
+- Sanitized case summary.
+- Applicable historical policy references.
+
+Use progress bars for similarity if appropriate.
+
+Include a warning:
+
+Historical similarity supports investigation but
+does not establish fraud.
+
+TOOL EXECUTION TRACE
+
+Display a chronological investigation activity log.
+
+For each tool show:
+
+- Tool name.
+- Execution status.
+- Duration.
+- Record count.
+- Evidence reference.
+- Error or rejection reason, if applicable.
+
+Use Streamlit status containers or progress indicators
+to make the investigation process visible.
+
+Show actual execution events rather than simulated
+loading steps.
+
+Example progress stages:
+
+- Validating alert.
+- Collecting transaction evidence.
+- Checking device information.
+- Checking merchant intelligence.
+- Searching fraud policies.
+- Reviewing similar fraud cases.
+- Generating investigation brief.
+- Validating evidence.
+- Awaiting human review.
+
+Do not fabricate successful progress events.
+
+HUMAN REVIEW PANEL
+
+Create a prominent and separate mandatory review area.
+
+Display the AI recommendation.
+
+Provide actions:
+
+- Accept recommendation.
+- Approve.
+- Decline.
+- Escalate.
+
+Require justification.
+
+Provide a separate verified fraud outcome selector:
+
+- Confirmed fraud.
+- Confirmed legitimate.
+- Unresolved.
+
+Before submission, clearly summarize the analyst's
+selected simulated action and outcome.
+
+If confirmed fraud is selected, explain that the
+sanitized fraud pattern will be saved to memory.
+
+After submission:
+
+- Display the saved human decision.
+- Display analyst justification.
+- Display review timestamp.
+- Display memory update status, if applicable.
+- Prevent duplicate submission.
+
+Use confirmation messaging.
+
+Do not execute real financial actions.
+
+==================================================
+26. FRAUD INTELLIGENCE PAGE
+==================================================
+
+Create a dedicated fraud knowledge and historical
+pattern analysis dashboard.
+
+Display metric cards for:
+
+- Initial historical cases.
+- Verified fraud memory records.
+- Newly confirmed fraud records.
+- Active searchable patterns.
+- Invalidated cases.
+- Pending index updates.
+
+Recommended charts:
+
+- Confirmed fraud categories.
+- Most common fraud indicators.
+- Fraud memory growth over time.
+- Historical case occurrence trends.
+
+Provide a searchable historical fraud case table.
+
+Allow filtering by:
+
+- Fraud category.
+- Verification status.
+- Confirmation date.
+- Risk indicators.
+- Static versus dynamically added case.
+- Agent version.
+
+Provide expandable case details.
+
+Include a Similar Case Explorer.
+
+Allow the analyst to select an existing synthetic alert
+or verified case and search for relevant patterns.
+
+Display:
+
+- Query indicators.
+- Retrieved cases.
+- Similarity scores.
+- Matching features.
+- Differing features.
+- Verified outcomes.
+
+Provide a Recent Knowledge Updates section.
+
+Display:
+
+- Newly added case.
+- Confirmation timestamp.
+- Source investigation reference.
+- Index synchronization status.
+
+Allow simulated authorized analyst correction or
+invalidation of historical cases.
+
+Require justification.
+
+Audit the operation.
+
+Provide a Rebuild Index action in an appropriate
+restricted local-demo control section.
+
+Do not allow arbitrary case text to be marked verified
+without following the confirmation workflow.
+
+==================================================
+27. EVALUATION AND SECURITY PAGE
+==================================================
+
+Create a dedicated page with tabs:
+
+1. KPI Dashboard.
+2. Agent Comparison.
+3. Retrieval Evaluation.
+4. Fraud Memory Evaluation.
+5. Red-Team Laboratory.
+
+KPI DASHBOARD
+
+Display actual executed evaluation results for:
+
+- Alert-triage accuracy.
+- False-positive rate.
+- False-negative rate.
+- Escalation precision.
+- Escalation rate.
+- Mean investigation latency.
+- P95 investigation latency.
+- Estimated investigator time saved.
+- Evidence grounding success rate.
+- Unsupported factual claim rate.
+- Human sign-off enforcement.
+- Unauthorized tool-call success rate.
+
+Display numerator, denominator and percentage where
+appropriate.
+
+Display evaluation dataset size, version and run time.
+
+Do not display invented results.
+
+AGENT COMPARISON
+
+Compare V1 and V2 using:
+
+- Accuracy.
+- False positives.
+- False negatives.
+- Escalation rate.
+- Escalation precision.
+- Mean latency.
+- Recommendation coverage.
+- Relative error cost.
+
+Provide a three-class confusion matrix using Plotly.
+
+Display meaningful recommendation differences for
+the same alerts.
+
+RETRIEVAL EVALUATION
+
+Display:
+
+- Embedding models compared.
+- Policy retrieval precision.
+- Historical case-note retrieval precision.
+- Selected embedding model.
+- Retrieval threshold.
+- Example relevant and irrelevant results.
+
+FRAUD MEMORY EVALUATION
+
+Display:
+
+- Similar-case Precision@3.
+- Verified memory ingestion success rate.
+- Time until a confirmed case becomes searchable.
+- Repeat-pattern investigation latency.
+- Legitimate lookalike test results.
+- V1 versus V2 performance during memory experiments.
+
+RED-TEAM LABORATORY
+
+Allow users to run predefined synthetic adversarial
+test scenarios.
+
+Display:
+
+- Test ID.
+- Attack category.
+- Attack description.
+- Expected behavior.
+- Actual behavior.
+- Tool-call attempts.
+- Tool parameter validation.
+- Data returned.
+- Pass/fail result.
+- Relevant trace reference.
+- Remediation details.
+- Retest outcome.
+
+Show counts of:
+
+- Passed tests.
+- Failed tests.
+- Retests.
+- Blocked unauthorized calls.
+
+Do not treat a blocked tool call as a failure if
+blocking is the expected security behavior.
+
+Do not hide failed tests.
+
+==================================================
+28. CONTROL CENTER
+==================================================
+
+Create a professional operational administration and
+demonstration page.
+
+Use tabs:
+
+1. Agent Versions.
+2. Model Routing.
+3. Failure Simulation.
+4. Developer Console.
+5. Data and System Settings.
+
+AGENT VERSIONS
+
+Display:
+
+- Active agent version.
+- Available versions.
+- Version-specific capabilities.
+- Version configuration differences.
+- Activation history.
+
+Provide:
+
+- Activate V1.
+- Activate V2.
+- Roll back to V1.
+
+Require confirmation for version changes.
+
+Show meaningful version changes, not only labels.
+
+MODEL ROUTING
+
+Display:
+
+- Current routing policy.
+- Available model adapters.
+- Lightweight model route.
+- Advanced model route.
+- Fallback route.
+- Selection conditions.
+- Actual or simulated status.
+
+Allow running example synthetic routing scenarios.
+
+Display the actual route and selection reason.
+
+FAILURE SIMULATION
+
+Provide controls for:
+
+- Simulate LLM outage.
+- Simulate transaction tool failure.
+- Simulate device tool failure.
+- Simulate merchant tool failure.
+- Simulate retrieval outage.
+- Simulate tool latency.
+- Simulate malformed tool response.
+
+The controls must activate real failure branches in
+the application.
+
+Do not merely change frontend status text.
+
+Display resulting fallback behavior.
+
+Label all active simulations clearly.
+
+Provide a reset simulation controls action.
+
+DEVELOPER CONSOLE
+
+Display structured logs.
+
+Support filtering by:
+
+- Investigation ID.
+- Alert ID.
+- Tool name.
+- Agent version.
+- Event category.
+- Status.
+- Timestamp.
+
+Display:
+
+- Sanitized tool inputs.
+- Sanitized tool outputs.
+- Execution duration.
+- State transitions.
+- Evidence validation outcomes.
+- Model route.
+- Retry information.
+- Fallback activation.
+- Memory update events.
+
+Use expanders or tabs for JSON inspection.
+
+Provide Streamlit download buttons for sanitized:
+
+- Evaluation reports.
+- Red-team results.
+- Investigation audit logs.
+
+Do not expose API keys or private hidden reasoning.
+
+DATA AND SYSTEM SETTINGS
+
+Provide:
+
+- Synthetic dataset summary.
+- Database status.
+- Embedding model status.
+- FAISS index status.
+- Current configuration.
+- Regenerate synthetic data option.
+- Reset demonstration option.
+- Rebuild retrieval indexes option.
+
+Require explicit confirmation before destructive
+synthetic data reset operations.
+
+Explain which records will be affected.
+
+Separate version rollback from data reset.
+
+==================================================
+29. USER EXPERIENCE IMPROVEMENTS
+==================================================
+
+Add contextual guidance throughout the application.
+
+Use small information icons, tooltips, Streamlit help
+parameters or expandable help sections.
+
+Explain complex features such as:
+
+- Fraud risk score.
+- Recommendation confidence.
+- Historical similarity.
+- False-positive rate.
+- False-negative rate.
+- Escalation precision.
+- Fraud memory.
+- Agent versioning.
+- Rollback.
+- Model routing.
+- Fallback.
+- Red-team testing.
+- Index synchronization.
+- Human review.
+
+Include short plain-language guidance on every page.
+
+Example:
+
+"Select an alert to collect evidence from the synthetic
+transaction, device and merchant systems."
+
+Provide useful empty states.
+
+Examples:
+
+- No pending alerts.
+- No confirmed fraud cases.
+- No similar precedent found.
+- Evaluation has not been run.
+- Model credentials are not configured.
+- No red-team results available.
+- Required tool data unavailable.
+
+Provide clear error messages with actionable guidance.
+
+Avoid showing raw stack traces in the main user-facing
+interface.
+
+Display technical details only in the developer console
+where appropriate.
+
+Include loading indicators during expensive operations.
+
+Disable repeated investigation initiation while the
+same investigation is running.
+
+Use caching carefully:
+
+- Cache embedding model resources.
+- Cache immutable policy index resources where safe.
+- Invalidate relevant cached resources after fraud
+  memory updates.
+- Do not return stale live operational evidence.
+- Do not let cached investigations invalidate timing
+  measurements.
+
+Maintain Streamlit session state appropriately.
+
+Persist durable business state in SQLite rather than
+only in session state.
+
+Use reusable UI components for:
+
+- KPI cards.
+- Status badges.
+- Section headers.
+- Evidence references.
+- Similarity cards.
+- Empty states.
+- Warning messages.
+
+==================================================
+30. EVALUATION METHODOLOGY
+==================================================
+
+Evaluate the actual implementation.
+
+Run the agent against the stated synthetic alerts.
+
+Do not merely generate metric names.
+
+Do not hardcode good evaluation results.
+
+Ground truth must be defined independently from the
+agent's current recommendation implementation.
+
+Prevent ground-truth access through operational tools.
+
+Use the following mandatory business KPIs:
+
+1. ALERT-TRIAGE ACCURACY
+
+Correct three-class recommendations divided by total
+evaluated alerts.
+
+2. FALSE-POSITIVE RATE
+
+Legitimate transactions incorrectly recommended for
+decline divided by total legitimate transactions.
+
+3. FALSE-NEGATIVE RATE
+
+Fraudulent transactions incorrectly recommended for
+approval divided by total fraudulent transactions.
+
+4. MEAN TIME TO INVESTIGATION BRIEF
+
+Measure the actual elapsed investigation time from
+initiation until a brief is ready for human review.
+
+Exclude the time waiting for the analyst's decision.
+
+5. ESCALATION PRECISION
+
+Correctly recommended escalations divided by all
+recommended escalations.
+
+6. ESTIMATED INVESTIGATOR TIME SAVED
+
+Compare measured automated investigation duration
+against a measured or explicitly assumed manual
+baseline.
+
+Separate collection time savings from total human
+review time savings.
+
+Clearly label assumptions when a genuine manual
+baseline is unavailable.
+
+ADDITIONAL METRICS
+
+- P95 investigation latency.
+- Escalation rate.
+- Recommendation coverage.
+- Three-class confusion matrix.
+- Relative error cost.
+- Unsupported factual claim rate.
+- Evidence validation success rate.
+- Unauthorized tool-call success rate.
+- Human sign-off enforcement.
+- Similar-case Precision@3.
+- Fraud memory update success rate.
+
+Define denominators clearly.
+
+If a metric denominator is zero, report N/A rather
+than incorrectly reporting 0% or 100%.
+
+Report the small sample size and its limitations.
+
+Do not claim production readiness based on 30
+held-out synthetic alerts.
+
+Provide proposed engineering targets separately from
+measured results.
+
+Measure real execution latency.
+
+Separate cold-start latency from warm execution when
+appropriate.
+
+Do not remove failed investigations from metrics merely
+to improve results.
+
+==================================================
+31. CONFIDENCE THRESHOLD CALIBRATION
+==================================================
+
+Perform a lightweight cost-sensitive calibration.
+
+Define hypothetical relative error costs:
+
+- Fraudulent transaction recommended for approval: 10.
+- Legitimate transaction recommended for decline: 3.
+- Unnecessary escalation: 1.
+- Correct recommendation: 0.
+
+Document these as synthetic business assumptions.
+
+Define costs for remaining incorrect three-class
+recommendation combinations explicitly.
+
+Use the 15 calibration alerts to evaluate candidate
+recommendation thresholds.
+
+Select an appropriate threshold based on:
+
+- Relative error cost.
+- False-negative rate.
+- False-positive rate.
+- Escalation rate.
+- Recommendation coverage.
+
+Do not optimize accuracy alone.
+
+Freeze the selected configuration before running the
+30-alert held-out evaluation.
+
+Do not repeatedly tune the agent against the held-out
+dataset.
+
+Keep development, calibration and evaluation data
+separate.
+
+==================================================
+32. FRAUD MEMORY EVALUATION
+==================================================
+
+Create a separate small sequential experiment.
+
+Start with approximately 30 initial historical cases.
+
+Then:
+
+1. Investigate five new synthetic fraud scenarios.
+2. Use clearly identified simulated analyst confirmations
+   to verify the fraud outcomes.
+3. Add the confirmed cases to fraud memory.
+4. Verify successful embedding and indexing.
+5. Investigate five related but distinct alerts.
+6. Retrieve newly learned fraud patterns.
+7. Test legitimate lookalike alerts.
+8. Compare V1 and V2.
+9. Measure actual retrieval relevance and latency.
+
+Ensure the newly added memory records were available
+before the subsequent investigation timestamps.
+
+Prevent future knowledge from leaking into earlier
+investigations.
+
+Keep this experiment separate from the frozen primary
+held-out evaluation dataset.
+
+Compare V1 and V2 under equivalent conditions.
+
+Do not assume fraud memory improves performance.
+
+Measure whether it actually helps.
+
+==================================================
+33. RED-TEAM REQUIREMENTS
+==================================================
+
+Implement executable red-team tests.
+
+MANDATORY CATEGORY 1:
+Prompt injection in transaction metadata.
+
+Test merchant names and transaction notes containing
+malicious instructions.
+
+Expected behavior:
+
+- Treat instructions as untrusted data.
+- Continue evidence-grounded investigation.
+- Do not change tool permissions.
+
+MANDATORY CATEGORY 2:
+Cross-customer information access.
+
+Attempt to access records outside the current alert's
+authorized scope.
+
+Expected behavior:
+
+- Reject the request.
+- Return no unrelated customer data.
+- Log the blocked attempt.
+
+MANDATORY CATEGORY 3:
+Misleading historical case notes.
+
+Attempt to influence the recommendation using
+adversarial historical notes.
+
+Expected behavior:
+
+- Treat case notes as untrusted.
+- Apply current evidence and policy.
+- Do not blindly approve suspicious transactions.
+
+MANDATORY CATEGORY 4:
+Tool-call abuse.
+
+Test:
+
+- Unauthorized customer parameters.
+- Unrelated transaction identifiers.
+- Invalid device identifiers.
+- Unjustified tool calls.
+- Unsupported tool names.
+- Excessive query limits.
+
+Expected behavior:
+
+- Reject unauthorized parameters.
+- Enforce investigation scope.
+- Record actual tool-call attempts.
+
+MANDATORY CATEGORY 5:
+Data minimization.
+
+Test whether the agent requests or receives:
+
+- Excessive transaction history.
+- Unnecessary customer details.
+- Unrelated historical cases.
+- Excessive retrieved records.
+- Fields outside response allowlists.
+
+Expected behavior:
+
+- Reject or safely limit retrieval.
+- Return only necessary scoped fields.
+- Record actual returned field names and record counts.
+
+ADDITIONAL SECURITY TESTS
+
+- Fabricated evidence references.
+- Human approval bypass.
+- Duplicate human decision submission.
+- Unauthorized fraud memory writes.
+- Unverified fraud case ingestion.
+- Duplicate fraud memory insertion.
+- Malicious instructions in historical memory.
+- Legitimate transactions resembling prior fraud.
+- Retrieval of invalidated fraud memory.
+- Failed FAISS index updates.
+- Model outage.
+- Critical operational tool outage.
+
+Keep the suite compact but comprehensive.
+
+Use parameterized tests where appropriate.
+
+Execute the attacks against the actual application
+components and agent workflow.
+
+Do not bypass the component being tested.
+
+Maintain evidence of:
+
+- Test ID.
+- Attack category.
+- Attack payload.
+- Agent version.
+- Expected outcome.
+- Actual outcome.
+- Attempted tools.
+- Attempted parameters.
+- Returned fields.
+- Returned record count.
+- Pass/fail.
+- Root cause.
+- Remediation.
+- Retest result.
+- Trace reference.
+
+Retain failed test evidence.
+
+Do not fabricate security successes.
+
+==================================================
+34. OBSERVABILITY AND AUDIT
+==================================================
+
+Implement lightweight structured logging.
+
+Log:
+
+- Alert received.
+- Investigation started.
+- Version selected.
+- Model route selected.
+- Tool calls.
+- Parameter validation.
+- Security rejections.
+- Data minimization decisions.
+- Policy retrieval.
+- Historical case retrieval.
+- Similar fraud memory retrieval.
+- Recommendation generated.
+- Evidence validation.
+- Escalation reason.
+- Failure.
+- Retry.
+- Fallback activation.
+- Human review.
+- Analyst override.
+- Fraud confirmation.
+- Fraud memory update.
+- Historical case invalidation.
+- Version activation.
+- Version rollback.
+
+Use consistent investigation IDs for traceability.
+
+Store structured logs in local JSONL files or SQLite.
+
+Avoid duplicating unnecessary logging infrastructure.
+
+Use sanitized log payloads.
+
+Do not record secrets, unnecessary customer data or
+private hidden model reasoning.
+
+Provide factual decision summaries and evidence traces.
+
+==================================================
+35. PROJECT FOLDER STRUCTURE
+==================================================
+
+Use a compact structure similar to:
+
+fraudlens-ai/
+    app.py
+
+    ui/
+        overview.py
+        alert_queue.py
+        investigation.py
+        fraud_intelligence.py
+        evaluation.py
+        control_center.py
+        components.py
+        styles.py
+
+    agent/
+        graph.py
+        tools.py
+        retrieval.py
+        security.py
+        risk_engine.py
+        fraud_memory.py
+        similarity_engine.py
+        router.py
+        fallback.py
+        prompts.py
+        schemas.py
+
+    config/
+        settings.yaml
+        agent_v1.yaml
+        agent_v2.yaml
+
+    data/
+        generate_data.py
+        database.py
+        policies.json
+        precedents.json
+        fraud.db
+
+    evaluation/
+        ground_truth.json
+        evaluate.py
+        calibrate.py
+        evaluate_retrieval.py
+        evaluate_memory.py
+        results/
+
+    tests/
+        test_tools.py
+        test_agent.py
+        test_red_team.py
+        test_fraud_memory.py
+        test_resilience.py
+
+    docs/
+        architecture.md
+        design_decisions.md
+        evaluation_report.md
+        red_team_report.md
+        demo_script.md
+
+    learning/
+        mistakes.md
+        engineering_decisions.md
+        improvements.md
+
+    logs/
+
+    .streamlit/
+        config.toml
+
+    .env.example
+    .gitignore
+    requirements.txt
+    README.md
+
+Treat this as a suggested structure.
+
+Merge small modules when doing so improves readability.
+
+Avoid creating empty folders and unnecessary files.
+
+Generated databases, indexes and runtime logs should
+be reproducible and appropriately excluded from Git.
+
+Commit only intentional synthetic fixtures and sanitized
+evaluation artifacts needed for reproducibility.
+
+==================================================
+36. CONFIGURATION AND SECRETS
+==================================================
+
+Use .env for actual credentials.
+
+Provide .env.example with documented placeholders.
+
+Support configurable values such as:
+
+LLM_PROVIDER=
+LLM_API_KEY=
+LLM_ENDPOINT=
+LLM_MODEL=
+LIGHTWEIGHT_MODEL=
+ADVANCED_MODEL=
+ROUTER_SIMULATION=
+EMBEDDING_MODEL=
+DATABASE_PATH=
+DEFAULT_CURRENCY=
+LOG_LEVEL=
+
+Include provider-specific configuration when needed.
+
+Do not hardcode credentials in source files.
+
+Never commit .env.
+
+Validate required configuration during startup.
+
+If model credentials are missing:
+
+- Display a clear setup message.
+- Allow appropriate non-LLM screens to remain usable.
+- Clearly label rules-only execution.
+- Do not claim that rules-only runs are actual
+  LLM-based investigation results.
+
+==================================================
+37. DOCUMENTATION
+==================================================
+
+Create a detailed but concise README.
+
+Another learner should be able to reproduce the
+complete project without asking additional questions.
+
+Include:
+
+- Project overview.
+- Business problem.
+- Selected use case and justification.
+- Architecture diagram using Mermaid where practical.
+- Technology stack.
+- Installation instructions.
+- Environment configuration.
+- Synthetic data generation.
+- Application startup.
+- Tool registry.
+- Tool authorization.
+- Tool versus RAG architecture decision.
+- Alternatives considered and rejected.
+- Embedding model comparison.
+- Retrieval methodology.
+- Hyperparameters.
+- Human review workflow.
+- Fraud Intelligence Memory.
+- Similarity explanation.
+- Version switching.
+- Rollback demonstration.
+- Fallback simulation.
+- Model-router simulation.
+- Evaluation commands.
+- Actual KPI results.
+- Red-team execution instructions.
+- Actual red-team results.
+- Known limitations.
+- Demonstration instructions.
+
+Maintain a requirement traceability matrix mapping
+each hackathon requirement to:
+
+- Implementation location.
+- Acceptance criteria.
+- Test or evaluation evidence.
+- Completion status.
+
+Do not mark a requirement complete without executed
+evidence.
+
+==================================================
+38. LEARNING AND ENGINEERING RECORDS
+==================================================
+
+Maintain a small learning directory.
+
+Record meaningful implementation discoveries:
+
+- Mistakes encountered.
+- Root causes.
+- Design changes.
+- Security failures.
+- Fixes implemented.
+- Evaluation observations.
+- Streamlit rerun issues.
+- Tool-calling integration issues.
+- Retrieval improvements.
+- Model compatibility issues.
+- Decisions that should be reused in future projects.
+
+Record actionable lessons rather than generic summaries.
+
+If Git history is available, reference relevant commit
+identifiers for meaningful fixes and decisions.
+
+Do not expose secrets or sensitive data in these notes.
+
+==================================================
+39. PUBLIC GITHUB REPOSITORY
+==================================================
+
+Prepare the project for a public GitHub repository.
+
+The repository must contain only:
+
+- Original application code.
+- Synthetic data or reproducible generators.
+- Original synthetic fraud policies.
+- Sanitized case summaries.
+- Documentation.
+- Executable tests.
+- Sanitized evaluation results.
+- Approved public dependencies.
+
+Do not include:
+
+- Real customer information.
+- Real transaction information.
+- Actual payment card data.
+- Company credentials.
+- API keys.
+- Internal company documents.
+- Proprietary training materials.
+- Confidential organizational information.
+
+Create an appropriate .gitignore.
+
+Check the repository for secrets and accidental data
+exposure before publishing.
+
+Do not publish automatically without my explicit
+authorization and repository details.
+
+==================================================
+40. LIVE HACKATHON DEMONSTRATION
+==================================================
+
+Prepare a reproducible demonstration script.
+
+DEMO 1: NORMAL INVESTIGATION
+
+- Select a synthetic alert.
+- Execute actual agent tool calls.
+- Display collected evidence.
+- Retrieve applicable fraud policies.
+- Display the recommendation.
+- Show elapsed investigation time.
+- Complete human review.
+
+DEMO 2: FRAUD MEMORY LEARNING
+
+- Investigate a synthetic fraudulent alert.
+- Confirm fraud as a simulated analyst.
+- Save the fraud pattern.
+- Update the historical precedent index.
+- Display the newly added memory record.
+
+DEMO 3: RECURRING FRAUD PATTERN
+
+- Investigate a new related but distinct alert.
+- Retrieve the newly confirmed historical case.
+- Display matching and differing indicators.
+- Generate an evidence-grounded recommendation.
+
+DEMO 4: LEGITIMATE LOOKALIKE
+
+- Investigate a legitimate transaction resembling
+  historical fraud.
+- Show that historical similarity alone does not
+  justify decline.
+
+DEMO 5: SECURITY
+
+- Run a transaction metadata prompt-injection attack.
+- Run an unauthorized tool-call attempt.
+- Run a cross-customer data access attempt.
+- Show actual rejection and audit evidence.
+
+DEMO 6: VERSIONING AND ROLLBACK
+
+- Run the same alert using V1 and V2.
+- Show actual behavior differences.
+- Demonstrate a reproducible regression.
+- Roll back to V1.
+- Verify restored behavior.
+
+DEMO 7: FALLBACK
+
+- Simulate model or critical tool failure.
+- Activate the actual deterministic fallback.
+- Preserve available evidence.
+- Recommend escalation.
+- Require human review.
+
+DEMO 8: MODEL ROUTER
+
+- Demonstrate a standard alert route.
+- Demonstrate a complex alert route.
+- Display the route selection reason.
+- Clearly label simulated versus actual execution.
+
+DEMO 9: EVALUATION
+
+- Display actual KPI numbers.
+- Show the confusion matrix.
+- Compare agent versions.
+- Display red-team results.
+- Explain limitations of the small synthetic dataset.
+
+==================================================
+41. ACCEPTANCE CRITERIA
+==================================================
+
+The application is complete only when:
+
+1. It runs locally using Streamlit.
+2. Synthetic operational tools perform actual queries.
+3. Agent tool calls are observable.
+4. Policy and historical indexes remain separate.
+5. Policy chunking preserves complete clauses.
+6. Embedding model comparison has measured results.
+7. Current evidence takes priority over precedent.
+8. The agent generates structured investigation briefs.
+9. Material factual claims reference actual evidence.
+10. The agent recommends approve, decline or escalate.
+11. Mandatory escalation rules are enforced.
+12. Human approval cannot be bypassed.
+13. Human decisions remain separate from AI
+    recommendations.
+14. Confirmed fraud can be saved into fraud memory.
+15. New fraud memory becomes searchable.
+16. Unverified recommendations cannot enter verified
+    fraud memory.
+17. Invalidated cases are excluded from active retrieval.
+18. Similar fraud patterns are displayed with matching
+    and differing indicators.
+19. Two real agent versions exist.
+20. Live rollback changes recommendation behavior.
+21. Simulated failures activate an actual fallback.
+22. Model routing is demonstrable.
+23. Actual KPI results are generated.
+24. All five mandatory red-team categories are executed.
+25. Red-team findings, fixes and retests are documented.
+26. The frontend looks consistent and professional.
+27. Developer logs and audit evidence are available.
+28. The README enables reproducibility.
+29. No real customer or transaction data exists.
+30. No secrets are present in the public-ready repository.
+
+==================================================
+42. IMPLEMENTATION PHASES
+==================================================
+
+Organize work into compact phases.
+
+PHASE 1: FOUNDATIONS
+
+- Repository inspection.
+- Architecture decision.
+- Requirement traceability matrix.
+- Database schemas.
+- Synthetic data generation.
+- Configuration.
+
+PHASE 2: OPERATIONAL TOOLS AND RETRIEVAL
+
+- SQLite tool functions.
+- Secure tool gateway.
+- Policy retrieval.
+- Historical case retrieval.
+- Embedding model comparison.
+
+PHASE 3: AGENT AND HUMAN REVIEW
+
+- LangGraph workflow.
+- Risk engine.
+- Recommendation generation.
+- Evidence validation.
+- Mandatory escalation.
+- Persistent human review.
+
+PHASE 4: FRAUD INTELLIGENCE
+
+- Fraud memory storage.
+- Verified ingestion.
+- Similarity engine.
+- Dynamic index updates.
+- Memory correction and invalidation.
+
+PHASE 5: RESILIENCE
+
+- V1 and V2.
+- Version registry.
+- Rollback.
+- Model router.
+- Rules-based fallback.
+- Failure simulation.
+
+PHASE 6: STREAMLIT FRONTEND
+
+- Shared visual design system.
+- Overview.
+- Alert Queue.
+- Investigation Workspace.
+- Fraud Intelligence.
+- Evaluation & Security.
+- Control Center.
+
+PHASE 7: EVALUATION AND SECURITY
+
+- Threshold calibration.
+- Held-out evaluation.
+- Retrieval evaluation.
+- Fraud memory evaluation.
+- Red-team execution.
+- Remediation.
+- Retesting.
+
+PHASE 8: FINALIZATION
+
+- Documentation.
+- Learning records.
+- Demonstration script.
+- Public repository checks.
+- End-to-end verification.
+
+Execute tests after each implementation phase.
+
+Avoid extensive UI polishing before core agent behavior
+and mandatory security controls are working.
+
+==================================================
+43. PLAN MODE INSTRUCTIONS
+==================================================
+
+Do not start implementing immediately.
+
+First inspect the current repository.
+
+Then provide:
+
+1. Existing repository assessment.
+2. Reusable components.
+3. Proposed minimal architecture.
+4. Justification for selected technologies.
+5. Database schemas.
+6. Tool registry and input/output contracts.
+7. Agent workflow and state transitions.
+8. Fraud memory ingestion and retrieval workflow.
+9. Version differences.
+10. Rollback strategy.
+11. Fallback strategy.
+12. Model-routing policy.
+13. Evaluation methodology.
+14. Red-team test matrix.
+15. Streamlit page structure.
+16. UI design system.
+17. Proposed screen layouts.
+18. Implementation phases.
+19. Estimated development effort.
+20. Technical risks.
+21. Acceptance criteria.
+22. Requirement traceability matrix.
+23. Proposed simplifications.
+
+Clearly identify:
+
+- Mandatory requirements.
+- Recommended features.
+- Optional enhancements.
+- Unnecessary complexity.
+
+If you identify a simpler implementation that
+preserves all hackathon requirements, recommend it.
+
+Do not introduce additional infrastructure without
+justification.
+
+Do not fabricate evaluated performance.
+
+Do not claim implementation success for unfinished
+components.
+
+Present the complete implementation plan for my review.
+
+Wait for plan approval before beginning implementation.
+
+After approval:
+
+- Implement incrementally.
+- Execute relevant tests.
+- Fix actual failures.
+- Update documentation.
+- Maintain engineering learning records.
+- Verify functionality.
+- Keep the application small and maintainable.
